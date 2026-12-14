@@ -1,0 +1,80 @@
+/* ========== BASICS ========== */
+
+@import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Catamaran', sans-serif;
+    color: var(--text-dark);
+    max-width: 393px;
+    height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+:root {
+    /* talent colours */
+    --thinking: #5bc4e2;
+    --relating: #6dcab2;
+    --affecting: #fa9f24;
+    --forward-driven: #c08af3;
+
+    /* app colours */
+    --navy: #2b3650;
+    --teal: #16b5cf;
+    --teal-dark: #008ea9;
+    --status-bar: #1a5067;
+    --text-dark: #282932;
+    --text-body: #495057;
+    --text-grey: #6c757d;
+    --white: #ffffff;
+    --background: #f6f8fa;
+    --border: #dee2e6;
+
+    /* gradients */
+    --gradient-brain-break: linear-gradient(to bottom, #5bc4e2 0%, #6dcab2 35%, #fa9f24 66%, #c08af3 92%);
+}
+
+/* fonts */
+h1 { font-size: 28px; line-height: 34px; font-weight: 400; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 400; }
+h3 { font-size: 18px; line-height: 24px; font-weight: 700; }
+p  { font-size: 15px; line-height: 22px; }
+
+.btn-font      { font-size: 15px; line-height: 20px; font-weight: 700; }
+.btnLarge-font { font-size: 17px; line-height: 22px; font-weight: 700; }
+.label-font    { font-size: 13px; line-height: 18px; }
+.caption-font  { font-size: 11px; line-height: 14px; font-weight: 300; }
+
+/* buttons */
+.btn {
+    width: 345px;
+    height: 52px;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Catamaran', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.btn-teal    { background: var(--teal); color: var(--white); }
+.btn-white   { background: var(--white); color: var(--teal-dark); }
+.btn-outline { background: var(--white); color: var(--teal); border: 1.5px solid var(--teal); }
+
+.btn:active         { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
+.btn-teal:active,
+.btn-white:active   { background: var(--navy); color: var(--white); }
+.btn-outline:active { background: var(--teal); color: var(--white); border-color: var(--teal); }
+
+/* floating hint */
+@keyframes float {
+    from { transform: translateY(5px); }
+    to   { transform: translateY(0); }
+}
+
+.float {
+    animation: float 0.7s ease-in-out infinite alternate;
+}
