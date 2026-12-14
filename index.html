@@ -92,6 +92,107 @@
         <button class="btn btn-teal finish" id="finish-btn">Finish my profile ✨</button>
     </section>
 
+    <!-- profile screen: the buddy here is a second layered buddy that gets colored at the same time as the one on the reveal screen -->
+    <section id="profile" class="screen">
+        <div class="profile-card">
+            <div class="profile-band">
+                <button class="round-btn" id="closet-btn"><img src="assets/icons/closet.svg" alt="Closet"></button>
+                <div class="buddy profile-buddy">
+                    <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
+                    <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
+                    <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
+                    <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
+                    <img src="assets/buddy/white/feet.webp" alt="" class="feet">
+                    <img src="assets/buddy/white/body.webp" alt="" class="body">
+                    <img src="assets/buddy/white/spots.webp" alt="" class="spots">
+                    <img src="assets/buddy/white/ears.webp" alt="" class="ears">
+                    <img src="assets/buddy/white/hair.webp" alt="" class="hair">
+                    <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                </div>
+                <button class="round-btn" id="share-btn"><img src="assets/icons/share.svg" alt="Share"></button>
+            </div>
+            <h2 class="bold" id="profile-name">Neza</h2>
+            <div class="mix-line">
+                <span class="mix-item" style="color: var(--blue)"><span id="line-blue"></span> Thinking</span>
+                <span class="mix-item" style="color: var(--orange)"><span id="line-orange"></span> Affecting</span>
+                <span class="mix-item" style="color: var(--green)"><span id="line-green"></span> Relating</span>
+                <span class="mix-item" style="color: var(--purple)"><span id="line-purple"></span> Forward driven</span>
+            </div>
+            <p id="profile-about"></p>
+        </div>
+
+        <button class="train" id="train-btn">
+            <span class="train-icon">💪</span>
+            <span class="train-text">
+                <span class="train-title">Train your talents</span>
+                <span class="label-font">Set your first goal</span>
+            </span>
+            <span class="train-arrow">›</span>
+        </button>
+
+        <!-- the 2 tabs switch between the superpower hexagons and the drainer hexagons -->
+        <div class="tabs">
+            <button class="tab tab-active" id="tab-superpowers">Superpowers 🦸</button>
+            <button class="tab" id="tab-drainers">Drainers 😴</button>
+        </div>
+
+        <div class="honeycomb" id="profile-superpowers">
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+            </div>
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+            </div>
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+            </div>
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-talent"></button>
+                <button class="hexagon revealed small profile-talent"></button>
+            </div>
+        </div>
+
+        <div class="honeycomb hidden" id="profile-drainers">
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-drainer"></button>
+                <button class="hexagon revealed small profile-drainer"></button>
+                <button class="hexagon revealed small profile-drainer"></button>
+            </div>
+            <div class="hex-row small-row">
+                <button class="hexagon revealed small profile-drainer"></button>
+                <button class="hexagon revealed small profile-drainer"></button>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <button class="nav-item nav-active">
+                <span class="nav-icon" style="mask-image: url(assets/icons/profile.svg)"></span>
+                Profile
+            </button>
+            <button class="nav-item" id="nav-goals">
+                <span class="nav-icon" style="mask-image: url(assets/icons/goals.svg)"></span>
+                Goals
+            </button>
+            <button class="nav-item">
+                <span class="nav-icon" style="mask-image: url(assets/icons/friends.svg)"></span>
+                Friends
+            </button>
+            <button class="nav-item">
+                <span class="nav-icon" style="mask-image: url(assets/icons/ai.svg)"></span>
+                AI Buddy
+            </button>
+            <button class="nav-item">
+                <span class="nav-icon" style="mask-image: url(assets/icons/settings.svg)"></span>
+                Settings
+            </button>
+        </nav>
+    </section>
+
     <!-- ========== MODALS ========== -->
 
     <dialog class="popup" id="talent-popup">

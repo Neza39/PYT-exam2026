@@ -21,6 +21,8 @@ function showScreen(id) {
 // summary, superpower, watch and tryThis are the texts for the read more popup
 const neza = {
     name: 'Neza',
+    // the sentence under the name on the profile card
+    about: 'A curious idea machine who sees how everything connects, lifts others up and keeps the good vibes going ✨',
     talents: [
         {
             name: 'Contextual oriented',
@@ -272,9 +274,12 @@ hexagons.forEach(function (hexagon, i) {
         // follow the body part order and when the drop lands switch the layer img to the correct color found via asset name
         // at the same moment the drop grows a bit and fades away, like the color soaks in
         setTimeout(function () {
-            const layer = document.querySelector('.buddy .' + part.name);
-            layer.src = 'assets/buddy/' + talent.colour + '/' + part.name + '.webp';
-            layer.classList.add('fade-in');
+            // color this body part on every buddy (reveal screen and profile) at the same time
+            const layers = document.querySelectorAll('.buddy .' + part.name);
+            layers.forEach(function (layer) {
+                layer.src = 'assets/buddy/' + talent.colour + '/' + part.name + '.webp';
+                layer.classList.add('fade-in');
+            });
 
             landed = landed + 1;
             if (landed === 10) {
@@ -313,7 +318,8 @@ document.getElementById('reveal-all').addEventListener('click', function () {
 const popup = document.getElementById('talent-popup');
 
 // on read more click set talent color and open the popup
-document.getElementById('read-more').addEventListener('click', function () {
+// it is a recipe with a name (openTalentPopup) so the profile hexagons can use the same popup
+function openTalentPopup() {
     popup.style.setProperty('--talent', 'var(--' + currentTalent.colour + ')');
 
     // fill the popup spots with the talent texts from the notebook
@@ -325,7 +331,9 @@ document.getElementById('read-more').addEventListener('click', function () {
     document.getElementById('popup-try').textContent = currentTalent.tryThis;
 
     popup.showModal();
-});
+}
+
+document.getElementById('read-more').addEventListener('click', openTalentPopup);
 
 // on x click close the popup
 document.getElementById('popup-close').addEventListener('click', function () {
@@ -354,6 +362,7 @@ function showTalentMix() {
 
         const percent = count * 10;
         document.getElementById('percent-' + colour).textContent = percent + '%';
+        document.getElementById('line-' + colour).textContent = percent + '%';
 
         const bar = document.getElementById('bar-' + colour);
         bar.style.width = percent + '%';
@@ -410,7 +419,8 @@ drainerHexagons.forEach(function (hexagon, i) {
 const drainerPopup = document.getElementById('drainer-popup');
 
 // same system as the talent popup: on read more click set the color, fill the spots from the notebook and open it
-document.getElementById('drainer-read-more').addEventListener('click', function () {
+// also a recipe with a name so the profile drainer hexagons can use it too
+function openDrainerPopup() {
     drainerPopup.style.setProperty('--talent', 'var(--' + currentDrainer.colour + ')');
     document.getElementById('drainer-name').textContent = currentDrainer.name;
     document.getElementById('drainer-why').textContent = currentDrainer.why;
@@ -418,8 +428,59 @@ document.getElementById('drainer-read-more').addEventListener('click', function 
     document.getElementById('drainer-tires').textContent = currentDrainer.tires;
     document.getElementById('drainer-along').textContent = currentDrainer.along;
     drainerPopup.showModal();
-});
+}
+
+document.getElementById('drainer-read-more').addEventListener('click', openDrainerPopup);
 
 document.getElementById('drainer-close').addEventListener('click', function () {
     drainerPopup.close();
+});
+
+
+// ========== PROFILE ==========
+
+document.getElementById('finish-btn').addEventListener('click', function () {
+    showScreen('profile');
+});
+
+document.getElementById('profile-name').textContent = neza.name;
+document.getElementById('profile-about').textContent = neza.about;
+
+// same system as the drainers: fill the profile hexagons from the notebook, and on tap open the same popup as read more
+document.querySelectorAll('.profile-talent').forEach(function (hexagon, i) {
+    const talent = neza.talents[i];
+    hexagon.textContent = talent.name;
+    hexagon.style.background = 'var(--' + talent.colour + ')';
+    hexagon.addEventListener('click', function () {
+        currentTalent = talent;
+        openTalentPopup();
+    });
+});
+
+document.querySelectorAll('.profile-drainer').forEach(function (hexagon, i) {
+    const drainer = neza.drainers[i];
+    hexagon.textContent = drainer.name;
+    hexagon.style.background = 'var(--' + drainer.colour + ')';
+    hexagon.addEventListener('click', function () {
+        currentDrainer = drainer;
+        openDrainerPopup();
+    });
+});
+
+// tabs: show one honeycomb and hide the other, and move the navy pill to the tapped tab
+const tabSuperpowers = document.getElementById('tab-superpowers');
+const tabDrainers = document.getElementById('tab-drainers');
+
+tabSuperpowers.addEventListener('click', function () {
+    tabSuperpowers.classList.add('tab-active');
+    tabDrainers.classList.remove('tab-active');
+    document.getElementById('profile-superpowers').classList.remove('hidden');
+    document.getElementById('profile-drainers').classList.add('hidden');
+});
+
+tabDrainers.addEventListener('click', function () {
+    tabDrainers.classList.add('tab-active');
+    tabSuperpowers.classList.remove('tab-active');
+    document.getElementById('profile-drainers').classList.remove('hidden');
+    document.getElementById('profile-superpowers').classList.add('hidden');
 });
