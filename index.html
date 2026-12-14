@@ -36,11 +36,12 @@
             <img src="assets/buddy/white/hair.webp" alt="" class="hair">
             <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
         </div>
-        <h2 class="bold">Tap a hexagon to reveal your superpowers ✨</h2>
-        <p>These are the talents that give you energy and satisfaction ⚡</p>
+        <h2 class="bold" id="reveal-title">Tap a hexagon to reveal your superpowers ✨</h2>
+        <p id="reveal-text">These are the talents that give you energy and satisfaction ⚡</p>
+        <button class="link btn-font hidden" id="read-more">Read more ›</button>
         <div class="honeycomb">
             <div class="hex-row">
-                <button class="hexagon">?</button>
+                <button class="hexagon float hint">?</button>
                 <button class="hexagon">?</button>
                 <button class="hexagon">?</button>
             </div>
@@ -60,6 +61,37 @@
         </div>
         <button class="link btn-font" id="reveal-all">Reveal all</button>
     </section>
+
+    <!-- ========== MODALS ========== -->
+
+    <dialog class="popup" id="talent-popup">
+        <button class="close" id="popup-close">✕</button>
+
+        <div class="popup-band" id="popup-band">
+            <div class="sign">
+                <img src="assets/buddy-sign.webp" alt="">
+                <h3 id="popup-name"></h3>
+            </div>
+        </div>
+
+        <p class="group-label label-font bold" id="popup-group"></p>
+        <h3 id="popup-summary"></h3>
+
+        <div class="cards">
+            <div class="card">
+                <h3><span class="emoji">💪</span> Your superpower</h3>
+                <p id="popup-superpower"></p>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">⚠️</span> Watch out for</h3>
+                <p id="popup-watch"></p>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">🌱</span> Try this</h3>
+                <p id="popup-try"></p>
+            </div>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>

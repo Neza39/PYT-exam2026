@@ -65,6 +65,7 @@ p  { font-size: 15px; line-height: 22px; }
 .label-font    { font-size: 13px; line-height: 18px; }
 .caption-font  { font-size: 11px; line-height: 14px; font-weight: 300; }
 .bold { font-weight: 700; }
+.hidden { display: none; }
 
 /* buttons */
 .btn {
@@ -228,6 +229,10 @@ p  { font-size: 15px; line-height: 22px; }
     z-index: 1;
 }
 
+.hint {
+    background: url(assets/hexagon-outline.svg) center / 100% 100%, #e8ecf0;
+}
+
 .hex-row {
     display: flex;
     justify-content: center;
@@ -249,4 +254,129 @@ p  { font-size: 15px; line-height: 22px; }
     color: var(--teal-dark);
     font-family: 'Catamaran', sans-serif;
     cursor: pointer;
+}
+
+#read-more {
+    margin-top: 0;
+}
+
+
+/* ========== MODALS ========== */
+
+.popup {
+    width: 361px;
+    max-height: 90dvh;
+    padding: 0 0 24px;
+    border: none;
+    border-radius: 24px;
+    overflow-y: auto;
+}
+
+.popup::backdrop {
+    background: rgba(43, 54, 80, 0.5);
+}
+
+.popup-band {
+    height: 134px;
+    padding-top: 32px;
+    box-sizing: border-box;
+    margin-bottom: 38px;
+    background: var(--talent);
+}
+
+.sign {
+    position: relative;
+    width: 258px;
+    margin: 0 auto;
+}
+
+.sign img {
+    width: 100%;
+    display: block;
+}
+
+.sign h3 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.group-label {
+    display: inline-block;
+    position: relative;
+    margin: 0 24px 18px;
+    padding: 3px 12px 3px 24px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--talent) 15%, white);
+    color: var(--talent);
+}
+
+.group-label::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--talent);
+}
+
+#popup-summary {
+    margin: 0 24px 18px;
+    color: var(--navy);
+}
+
+.cards {
+    display: flex;
+    gap: 12px;
+    padding: 0 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* leave 24px space so the cards snap in like in figma and not on the very edge */
+    scroll-padding: 0 24px;
+}
+
+.card {
+    flex: 0 0 260px;
+    padding: 14px 16px 16px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--talent) 14%, white);
+    color: var(--navy);
+    scroll-snap-align: start;
+}
+
+.card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.emoji {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
 }
