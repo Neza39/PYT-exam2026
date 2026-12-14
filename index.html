@@ -93,6 +93,58 @@
         </div>
     </dialog>
 
+    <dialog class="popup" id="mix-popup">
+        <button class="close" id="mix-close">✕</button>
+
+        <div class="mix-band">
+            <img src="assets/buddy-arms.webp" alt="Buddy opening his arms">
+        </div>
+
+        <div class="mix-content">
+            <h1>Your talent mix ✨</h1>
+            <p class="mix-intro">Your 10 superpowers come from 4 talent groups.</p>
+
+            <div class="mix-bar">
+                <span class="mix-part" id="bar-blue"></span>
+                <span class="mix-part" id="bar-orange"></span>
+                <span class="mix-part" id="bar-green"></span>
+                <span class="mix-part" id="bar-purple"></span>
+            </div>
+
+            <div class="mix-row">
+                <span class="mix-dot" style="background: var(--blue)"></span>
+                <div>
+                    <h3><span id="percent-blue"></span>  Thinking</h3>
+                    <p>You love ideas and the big picture. You think things through and spot connections.</p>
+                </div>
+            </div>
+
+            <div class="mix-row">
+                <span class="mix-dot" style="background: var(--orange)"></span>
+                <div>
+                    <h3><span id="percent-orange"></span>  Affecting</h3>
+                    <p>You get people going. You inspire, persuade and bring energy into the room.</p>
+                </div>
+            </div>
+
+            <div class="mix-row">
+                <span class="mix-dot" style="background: var(--green)"></span>
+                <div>
+                    <h3><span id="percent-green"></span>  Relating</h3>
+                    <p>You build strong bonds. You notice how others feel and help people grow together.</p>
+                </div>
+            </div>
+
+            <div class="mix-row">
+                <span class="mix-dot" style="background: var(--purple)"></span>
+                <div>
+                    <h3><span id="percent-purple"></span>  Forward driven</h3>
+                    <p>You make things happen. You take charge, stay focused and finish what you start.</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
 </body>
 </html>

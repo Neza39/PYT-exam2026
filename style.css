@@ -380,3 +380,47 @@ p  { font-size: 15px; line-height: 22px; }
     justify-content: center;
     font-size: 17px;
 }
+
+.mix-band {
+    height: 200px;
+    background: var(--gradient-brain-break);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.mix-band img {
+    width: 193px;
+}
+
+.mix-content {
+    padding: 16px 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--navy);
+}
+
+.mix-intro {
+    color: var(--text-grey);
+}
+
+.mix-bar {
+    display: flex;
+    gap: 3px;
+    height: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.mix-row {
+    display: flex;
+    gap: 12px;
+}
+
+.mix-dot {
+    flex: 0 0 16px;
+    height: 16px;
+    margin-top: 7px;
+    border-radius: 50%;
+}

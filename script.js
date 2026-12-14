@@ -144,6 +144,9 @@ const groups = {
 // in order for read more to know what talent was clicked last we need to create a sort of memory box that stores the last clicked talent with let
 let currentTalent;
 
+// another memory box of how many drops have landed so far
+let landed = 0;
+
 // find all hexagons via class and on click color the hexagons and show talent names on them according to the persons notebook
 const hexagons = document.querySelectorAll('.hexagon');
 
@@ -219,6 +222,11 @@ hexagons.forEach(function (hexagon, i) {
             layer.src = 'assets/buddy/' + talent.colour + '/' + part.name + '.webp';
             layer.classList.add('fade-in');
 
+            landed = landed + 1;
+            if (landed === 10) {
+                setTimeout(showTalentMix, 1000);
+            }
+
             drop.animate([
                 { transform: 'scale(1)', opacity: 1 },
                 { transform: 'scale(1.8)', opacity: 0 }
@@ -268,4 +276,39 @@ document.getElementById('read-more').addEventListener('click', function () {
 // on x click close the popup
 document.getElementById('popup-close').addEventListener('click', function () {
     popup.close();
+});
+
+
+// ========== TALENT MIX POPUP ==========
+
+const mixPopup = document.getElementById('mix-popup');
+const colours = ['blue', 'orange', 'green', 'purple'];
+
+// when show talent mix runs it does 3 things:
+// 1. reads the notebook: right now neza.talents, so nezas 10 talents
+// 2. counts the colors, turns them into % and fills the popup (the % texts and the bar widths)
+// 3. opens the popup
+function showTalentMix() {
+    // count each color and make it %
+    colours.forEach(function (colour) {
+        let count = 0;
+        neza.talents.forEach(function (talent) {
+            if (talent.colour === colour) {
+                count = count + 1;
+            }
+        });
+
+        const percent = count * 10;
+        document.getElementById('percent-' + colour).textContent = percent + '%';
+
+        const bar = document.getElementById('bar-' + colour);
+        bar.style.width = percent + '%';
+        bar.style.background = 'var(--' + colour + ')';
+    });
+
+    mixPopup.showModal();
+}
+
+document.getElementById('mix-close').addEventListener('click', function () {
+    mixPopup.close();
 });
