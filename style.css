@@ -192,6 +192,26 @@ p  { font-size: 15px; line-height: 22px; }
     width: 100%;
 }
 
+.fade-in {
+    animation: fade-in 0.8s ease-out;
+}
+
+/* the body part soaks up the color: starts see-through and extra bright, ends normal */
+@keyframes fade-in {
+    from { opacity: 0.2; filter: brightness(1.6); }
+    to   { opacity: 1; filter: brightness(1); }
+}
+
+/* the drop: a small round dot in the talent color */
+.drop {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
 .hexagon {
     width: 106px;
     height: 80px;
@@ -204,6 +224,8 @@ p  { font-size: 15px; line-height: 22px; }
     cursor: pointer;
     /* use this shape as a stencil */
     mask: url(assets/hexagon.svg) center / 100% 100%;
+    position: relative;
+    z-index: 1;
 }
 
 .hex-row {
@@ -211,6 +233,13 @@ p  { font-size: 15px; line-height: 22px; }
     justify-content: center;
     gap: 7px;
     margin-bottom: -16px;
+}
+
+.revealed {
+    color: var(--white);
+    font-size: 12px;
+    line-height: 14px;
+    padding: 0 12px;
 }
 
 .link {
