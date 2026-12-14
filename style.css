@@ -256,8 +256,57 @@ p  { font-size: 15px; line-height: 22px; }
     cursor: pointer;
 }
 
-#read-more {
+/* both read more links sit close under their text */
+.read-more {
     margin-top: 0;
+}
+
+#hibernate-btn {
+    margin-top: 26px;
+}
+
+
+/* ========== HIBERNATE SCREEN ========== */
+
+#hibernate {
+    background: var(--background);
+}
+
+.back {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    font-size: 32px;
+    line-height: 28px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+/* box around the sleeping buddy so the zzz can sit on top of it */
+.sleeping {
+    position: relative;
+    margin-top: 30px;
+}
+
+.sleeping-buddy {
+    width: 172px;
+    display: block;
+}
+
+.zzz {
+    position: absolute;
+    top: -30px;
+    left: 89px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #66738c;
+}
+
+/* finish button gets pushed to the bottom of the screen */
+.finish {
+    margin-top: auto;
+    flex-shrink: 0;
 }
 
 
@@ -423,4 +472,35 @@ p  { font-size: 15px; line-height: 22px; }
     height: 16px;
     margin-top: 7px;
     border-radius: 50%;
+}
+
+.drainer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 56px 0 24px;
+    color: var(--navy);
+}
+
+.drainer-bar {
+    flex: 0 0 8px;
+    height: 40px;
+    border-radius: 4px;
+    background: var(--talent);
+}
+
+.drainer-header .caption-font {
+    color: var(--text-grey);
+}
+
+/* the 4 drainer cards stacked on top of each other instead of swiping */
+.drainer-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 24px 0;
+}
+
+.drainer-cards .card {
+    flex: none;
 }

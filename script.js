@@ -6,6 +6,12 @@ setTimeout(function () {
     document.getElementById('reveal').classList.add('active');
 }, 10000);
 
+// a recipe that switches screens: hide the screen that is active now and show the one we ask for
+function showScreen(id) {
+    document.querySelector('.screen.active').classList.remove('active');
+    document.getElementById(id).classList.add('active');
+}
+
 
 // ========== NEZA ==========
 
@@ -106,6 +112,54 @@ const neza = {
             watch: 'When others don\'t live up to your standards, you can get offended or come across as arrogant.',
             tryThis: 'Don\'t take things too personally. Focus on the discussion, not the person.'
         }
+    ],
+    // nezas energy drainers for the hibernate screen, same system as the talents
+    drainers: [
+        {
+            name: 'Considerating',
+            colour: 'blue',
+            short: 'Waiting for slow answers drains you 🐢 You like to keep things moving.',
+            why: 'You like quick answers. People with the considerating talent need to take their time and think things through, often on their own, before they answer or say something. Waiting for that can feel really frustrating.',
+            who: 'They consider things carefully and need space to think alone before they can give an answer.',
+            tires: 'You don\'t need long to think, and you get tired when others can\'t answer right away. Long, heavy rounds of thinking drain you.',
+            along: 'Give them space: send an agenda in good time and ask later what they\'ve thought about. And it\'s okay to stay out of the heaviest thinking rounds yourself.'
+        },
+        {
+            name: 'Holistic oriented',
+            colour: 'blue',
+            short: 'Talk that gets too abstract loses you 🌌 You like things said concretely.',
+            why: 'People with the holistic talent talk about fate and believe that everything happens for a reason. You don\'t always share that point of view, so meeting them can feel a bit strange.',
+            who: 'They think very abstractly and see lots of connections that aren\'t visible right away, like whole "ecosystems".',
+            tires: 'When a talk gets too abstract and is all about "large ecosystems", you lose concentration.',
+            along: 'Use their gift for seeing how actions affect each other. When it gets too abstract, ask them to say it more concretely.'
+        },
+        {
+            name: 'Competing',
+            colour: 'orange',
+            short: 'Winning isn\'t your thing 🏆 You play for fun, not to beat others.',
+            why: 'You join a game to be social and have a nice time. You don\'t really get why winning matters so much to others, or why they get angry when they lose. And your relaxed vibe can really annoy them.',
+            who: 'They have a strong will and a fighting spirit. They always want to win and be the best, and competitions and goals motivate them.',
+            tires: 'Competitions and very competitive people tire you out. You mostly join for fun, because winning isn\'t what drives you.',
+            along: 'Let them have their goals and competitions in everyday life, but nobody should force you into competing.'
+        },
+        {
+            name: 'Starting',
+            colour: 'purple',
+            short: 'Jumping in without a plan drains you 🏃 You like to think it through first.',
+            why: 'For you, a task should be looked into and planned properly before you begin. So people who just start working without thinking it through can annoy you.',
+            who: 'They are driven by getting things started and taking action.',
+            tires: 'You want to reach the goal too, but you like to think things through first. Having to act without time to plan how to do it drains you.',
+            along: 'Give them room for action and notice how many tasks they get done in a day. Ask for a little time to plan your part.'
+        },
+        {
+            name: 'Detail focused',
+            colour: 'purple',
+            short: 'Too many tiny details tire you 🔍 You\'d rather see the big picture.',
+            why: 'You don\'t think much about details and you\'re not a fan of routines. Thinking every detail through tires you. You\'d rather look at the bigger picture, depending on your talents.',
+            who: 'They thrive with details and routines, and like things structured, in order and complete.',
+            tires: 'Too many details make you tired and drain your energy.',
+            along: 'Give them tasks where structure and every detail matter. With you, skip the small stuff and talk directly about the result.'
+        }
     ]
 };
 
@@ -147,8 +201,8 @@ let currentTalent;
 // another memory box of how many drops have landed so far
 let landed = 0;
 
-// find all hexagons via class and on click color the hexagons and show talent names on them according to the persons notebook
-const hexagons = document.querySelectorAll('.hexagon');
+// find all hexagons on the reveal screen via class and on click color the hexagons and show talent names on them according to the persons notebook
+const hexagons = document.querySelectorAll('#reveal .hexagon');
 
 hexagons.forEach(function (hexagon, i) {
     hexagon.addEventListener('click', function () {
@@ -309,6 +363,63 @@ function showTalentMix() {
     mixPopup.showModal();
 }
 
+// on x click close the talent mix popup, hide reveal all and show the hibernate button instead
 document.getElementById('mix-close').addEventListener('click', function () {
     mixPopup.close();
+    document.getElementById('reveal-all').classList.add('hidden');
+    document.getElementById('hibernate-btn').classList.remove('hidden');
+});
+
+
+// ========== HIBERNATE ==========
+
+document.getElementById('hibernate-btn').addEventListener('click', function () {
+    showScreen('hibernate');
+});
+
+document.getElementById('hibernate-back').addEventListener('click', function () {
+    showScreen('reveal');
+});
+
+// another memory box, this time for the last tapped drainer so its read more knows what to show
+let currentDrainer;
+
+// same system as the superpowers: every drainer hexagon gets its name and color from the notebook right away (no ? and no drops)
+const drainerHexagons = document.querySelectorAll('.drainer');
+
+drainerHexagons.forEach(function (hexagon, i) {
+    const drainer = neza.drainers[i];
+    hexagon.textContent = drainer.name;
+    hexagon.style.background = 'var(--' + drainer.colour + ')';
+
+    // on tap show the drainer name (in its color) and its short text under the buddy, and show read more
+    hexagon.addEventListener('click', function () {
+        currentDrainer = drainer;
+        hexagon.classList.remove('float');
+
+        const title = document.getElementById('drainer-title');
+        title.textContent = drainer.name + '!';
+        title.style.color = 'var(--' + drainer.colour + ')';
+        document.getElementById('drainer-text').textContent = drainer.short;
+        document.getElementById('drainer-read-more').classList.remove('hidden');
+    });
+});
+
+// ========== DRAINER POPUP ==========
+
+const drainerPopup = document.getElementById('drainer-popup');
+
+// same system as the talent popup: on read more click set the color, fill the spots from the notebook and open it
+document.getElementById('drainer-read-more').addEventListener('click', function () {
+    drainerPopup.style.setProperty('--talent', 'var(--' + currentDrainer.colour + ')');
+    document.getElementById('drainer-name').textContent = currentDrainer.name;
+    document.getElementById('drainer-why').textContent = currentDrainer.why;
+    document.getElementById('drainer-who').textContent = currentDrainer.who;
+    document.getElementById('drainer-tires').textContent = currentDrainer.tires;
+    document.getElementById('drainer-along').textContent = currentDrainer.along;
+    drainerPopup.showModal();
+});
+
+document.getElementById('drainer-close').addEventListener('click', function () {
+    drainerPopup.close();
 });

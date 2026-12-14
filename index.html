@@ -38,7 +38,7 @@
         </div>
         <h2 class="bold" id="reveal-title">Tap a hexagon to reveal your superpowers ✨</h2>
         <p id="reveal-text">These are the talents that give you energy and satisfaction ⚡</p>
-        <button class="link btn-font hidden" id="read-more">Read more ›</button>
+        <button class="link btn-font read-more hidden" id="read-more">Read more ›</button>
         <div class="honeycomb">
             <div class="hex-row">
                 <button class="hexagon float hint">?</button>
@@ -60,6 +60,36 @@
             </div>
         </div>
         <button class="link btn-font" id="reveal-all">Reveal all</button>
+        <!-- hibernate button is hidden and shows when the talent mix popup closes -->
+        <button class="btn btn-teal hidden" id="hibernate-btn">See what makes you hibernate 🐻💤</button>
+    </section>
+
+    <!-- hibernate screen: same system as the reveal screen, but the drainer hexagons are already colored -->
+    <section id="hibernate" class="screen">
+        <div class="top-row">
+            <button class="back" id="hibernate-back">‹</button>
+            <button class="shuffle"><img src="assets/shuffle.svg" alt="Switch profile"></button>
+        </div>
+        <h2>What makes you hibernate 🐻</h2>
+        <div class="sleeping">
+            <img src="assets/buddy-sleeping.webp" alt="Buddy sleeping" class="sleeping-buddy">
+            <span class="zzz float">z z Z</span>
+        </div>
+        <h2 class="bold" id="drainer-title">Tap a hexagon to read about your energy drainers</h2>
+        <p id="drainer-text">These drain your energy. That's okay, knowing them helps you plan around them 😌</p>
+        <button class="link btn-font read-more hidden" id="drainer-read-more">Read more ›</button>
+        <div class="honeycomb">
+            <div class="hex-row">
+                <button class="hexagon revealed drainer float"></button>
+                <button class="hexagon revealed drainer"></button>
+                <button class="hexagon revealed drainer"></button>
+            </div>
+            <div class="hex-row">
+                <button class="hexagon revealed drainer"></button>
+                <button class="hexagon revealed drainer"></button>
+            </div>
+        </div>
+        <button class="btn btn-teal finish" id="finish-btn">Finish my profile ✨</button>
     </section>
 
     <!-- ========== MODALS ========== -->
@@ -141,6 +171,38 @@
                     <h3><span id="percent-purple"></span>  Forward driven</h3>
                     <p>You make things happen. You take charge, stay focused and finish what you start.</p>
                 </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- drainer popup: same dialog system as the talent popup, but 4 cards on top of each other -->
+    <dialog class="popup" id="drainer-popup">
+        <button class="close" id="drainer-close">✕</button>
+
+        <div class="drainer-header">
+            <span class="drainer-bar"></span>
+            <div>
+                <p class="caption-font">My energy drainers</p>
+                <h2 class="bold" id="drainer-name"></h2>
+            </div>
+        </div>
+
+        <div class="drainer-cards">
+            <div class="card">
+                <h3><span class="emoji">😴</span> Why it drains you</h3>
+                <p id="drainer-why"></p>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">🦸</span> People who have it</h3>
+                <p id="drainer-who"></p>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">🪫</span> What tires you</h3>
+                <p id="drainer-tires"></p>
+            </div>
+            <div class="card">
+                <h3><span class="emoji">🤝</span> How to get along</h3>
+                <p id="drainer-along"></p>
             </div>
         </div>
     </dialog>
