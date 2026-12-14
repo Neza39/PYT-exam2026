@@ -50,6 +50,8 @@ body {
 
     /* gradients */
     --gradient-brain-break: linear-gradient(to bottom, #5bc4e2 0%, #6dcab2 35%, #fa9f24 66%, #c08af3 92%);
+    /* a lighter version: a white see-through layer on top of the gradient, like 55% opacity in figma */
+    --gradient-light: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), var(--gradient-brain-break);
 }
 
 /* fonts */
@@ -330,10 +332,9 @@ p  { font-size: 15px; line-height: 22px; }
     padding-bottom: 20px;
 }
 
-/* a white see-through layer on top of the gradient makes it lighter, like 55% opacity in figma */
 .profile-band {
     height: 200px;
-    background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), var(--gradient-brain-break);
+    background: var(--gradient-light);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -709,4 +710,167 @@ p  { font-size: 15px; line-height: 22px; }
 
 .drainer-cards .card {
     flex: none;
+}
+
+
+/* ========== SHARE SHEET ========== */
+
+/* a dialog glued to the bottom of the screen (margin auto on top pushes it down) */
+.sheet {
+    width: 100%;
+    max-width: 393px;
+    max-height: 92dvh;
+    margin: auto auto 0;
+    padding: 10px 16px 24px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 24px 24px 0 0;
+    background: var(--background);
+    overflow-y: auto;
+}
+
+/* when the sheet opens it slides up from the bottom */
+.sheet[open] {
+    animation: slide-up 0.35s ease-out;
+}
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+.sheet::backdrop {
+    background: rgba(13, 20, 31, 0.45);
+}
+
+.handle {
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 3px;
+    background: #c7ccd6;
+}
+
+.share-card {
+    width: 336px;
+    margin: 24px auto 0;
+    padding: 17px 15px 15px;
+    box-sizing: border-box;
+    border-radius: 24px;
+    background: var(--gradient-light);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.share-buddy {
+    width: 136px;
+    height: 182px;
+}
+
+.share-info {
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* the thick bar with the % written inside each colored part */
+.share-bar {
+    display: flex;
+    gap: 3px;
+    height: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.share-part {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 9.8px;
+    font-weight: 700;
+}
+
+.share-names {
+    display: flex;
+    justify-content: space-between;
+}
+
+.pyt-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.4px;
+}
+
+.pyt-logo img {
+    width: 16px;
+}
+
+.card-colours {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.colour-pick {
+    width: 41px;
+    height: 41px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* the chosen color gets a navy ring around it */
+.picked {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.share-targets {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 17px 0;
+    border-top: 1px solid #e0e5eb;
+}
+
+.target {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: none;
+    color: var(--navy);
+    font-family: 'Catamaran', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* the social buttons are only placeholders, so no hand cursor */
+.share-target {
+    cursor: default;
+}
+
+.target-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
 }

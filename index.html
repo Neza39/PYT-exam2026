@@ -109,7 +109,7 @@
                     <img src="assets/buddy/white/hair.webp" alt="" class="hair">
                     <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
                 </div>
-                <button class="round-btn" id="share-btn"><img src="assets/icons/share.svg" alt="Share"></button>
+                <button class="round-btn float" id="share-btn"><img src="assets/icons/share.svg" alt="Share"></button>
             </div>
             <h2 class="bold" id="profile-name">Neza</h2>
             <div class="mix-line">
@@ -304,6 +304,74 @@
             <div class="card">
                 <h3><span class="emoji">🤝</span> How to get along</h3>
                 <p id="drainer-along"></p>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- share sheet: a dialog that slides up from the bottom, the card has a third layered buddy -->
+    <dialog class="sheet" id="share-sheet">
+        <span class="handle"></span>
+        <button class="close" id="share-close">✕</button>
+
+        <div class="share-card" id="share-card">
+            <div class="buddy share-buddy">
+                <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
+                <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
+                <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
+                <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
+                <img src="assets/buddy/white/feet.webp" alt="" class="feet">
+                <img src="assets/buddy/white/body.webp" alt="" class="body">
+                <img src="assets/buddy/white/spots.webp" alt="" class="spots">
+                <img src="assets/buddy/white/ears.webp" alt="" class="ears">
+                <img src="assets/buddy/white/hair.webp" alt="" class="hair">
+                <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+            </div>
+            <div class="share-info">
+                <h2 class="bold" id="share-name"></h2>
+                <div class="share-bar">
+                    <span class="share-part" id="share-blue"></span>
+                    <span class="share-part" id="share-orange"></span>
+                    <span class="share-part" id="share-green"></span>
+                    <span class="share-part" id="share-purple"></span>
+                </div>
+                <div class="share-names">
+                    <span class="mix-item" style="color: var(--blue)">Thinking</span>
+                    <span class="mix-item" style="color: var(--orange)">Affecting</span>
+                    <span class="mix-item" style="color: var(--green)">Relating</span>
+                    <span class="mix-item" style="color: var(--purple)">Forward driven</span>
+                </div>
+                <p id="share-about"></p>
+                <p class="pyt-logo"><img src="assets/pyt-mark.webp" alt="">play your talent</p>
+            </div>
+        </div>
+
+        <!-- the 3 color dots change the background of the card -->
+        <div class="card-colours">
+            <button class="colour-pick picked" style="background: var(--gradient-light)"></button>
+            <button class="colour-pick" style="background: #1c9eb8"></button>
+            <button class="colour-pick" style="background: var(--navy)"></button>
+        </div>
+
+        <div class="share-targets">
+            <button class="target" id="copy-link">
+                <span class="target-circle" style="background: #e5ebf0; color: var(--navy)"><span class="nav-icon" style="mask-image: url(assets/icons/link.svg)"></span></span>
+                <span id="copy-label">Copy link</span>
+            </button>
+            <div class="target share-target">
+                <span class="target-circle" style="background: #0a66c2">in</span>
+                LinkedIn
+            </div>
+            <div class="target share-target">
+                <span class="target-circle" style="background: #d62975">IG</span>
+                Instagram
+            </div>
+            <div class="target share-target">
+                <span class="target-circle" style="background: #1778f2">f</span>
+                Facebook
+            </div>
+            <div class="target share-target">
+                <span class="target-circle" style="background: #121212">X</span>
+                X
             </div>
         </div>
     </dialog>

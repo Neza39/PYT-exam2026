@@ -364,6 +364,12 @@ function showTalentMix() {
         document.getElementById('percent-' + colour).textContent = percent + '%';
         document.getElementById('line-' + colour).textContent = percent + '%';
 
+        // the share card bar: same width as the popup bar, but with the % written inside
+        const sharePart = document.getElementById('share-' + colour);
+        sharePart.style.width = percent + '%';
+        sharePart.style.background = 'var(--' + colour + ')';
+        sharePart.textContent = percent + '%';
+
         const bar = document.getElementById('bar-' + colour);
         bar.style.width = percent + '%';
         bar.style.background = 'var(--' + colour + ')';
@@ -483,4 +489,41 @@ tabDrainers.addEventListener('click', function () {
     tabSuperpowers.classList.remove('tab-active');
     document.getElementById('profile-drainers').classList.remove('hidden');
     document.getElementById('profile-superpowers').classList.add('hidden');
+});
+
+
+// ========== SHARE SHEET ==========
+
+const shareSheet = document.getElementById('share-sheet');
+
+document.getElementById('share-name').textContent = neza.name;
+document.getElementById('share-about').textContent = neza.about;
+
+// the share button floats as a hint until you tap it the first time
+document.getElementById('share-btn').addEventListener('click', function () {
+    document.getElementById('share-btn').classList.remove('float');
+    shareSheet.showModal();
+});
+
+document.getElementById('share-close').addEventListener('click', function () {
+    shareSheet.close();
+});
+
+// tap a color dot: the card gets that dot's background, and the navy ring moves to the tapped dot
+document.querySelectorAll('.colour-pick').forEach(function (pick) {
+    pick.addEventListener('click', function () {
+        document.getElementById('share-card').style.background = pick.style.background;
+        document.querySelector('.picked').classList.remove('picked');
+        pick.classList.add('picked');
+    });
+});
+
+// copy link really copies the web address of the app, and the label says copied for a moment
+document.getElementById('copy-link').addEventListener('click', function () {
+    navigator.clipboard.writeText(window.location.href);
+    const label = document.getElementById('copy-label');
+    label.textContent = 'Copied! ✓';
+    setTimeout(function () {
+        label.textContent = 'Copy link';
+    }, 1500);
 });
