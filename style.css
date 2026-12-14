@@ -14,22 +14,26 @@ body {
 
 /* all screens will share: */
 .screen {
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 60px 24px;
+    padding: 24px;
     box-sizing: border-box;
     height: 100%;
     gap: 12px;
 }
 
+.active {
+    display: flex;
+}
+
 :root {
     /* talent colours */
-    --thinking: #5bc4e2;
-    --relating: #6dcab2;
-    --affecting: #fa9f24;
-    --forward-driven: #c08af3;
+    --blue: #5bc4e2;
+    --green: #6dcab2;
+    --orange: #fa9f24;
+    --purple: #c08af3;
 
     /* app colours */
     --navy: #2b3650;
@@ -49,6 +53,8 @@ body {
 }
 
 /* fonts */
+h1, h2, h3, p { margin: 0; }
+
 h1 { font-size: 28px; line-height: 34px; font-weight: 400; }
 h2 { font-size: 22px; line-height: 28px; font-weight: 400; }
 h3 { font-size: 18px; line-height: 24px; font-weight: 700; }
@@ -58,6 +64,7 @@ p  { font-size: 15px; line-height: 22px; }
 .btnLarge-font { font-size: 17px; line-height: 22px; font-weight: 700; }
 .label-font    { font-size: 13px; line-height: 18px; }
 .caption-font  { font-size: 11px; line-height: 14px; font-weight: 300; }
+.bold { font-weight: 700; }
 
 /* buttons */
 .btn {
@@ -97,6 +104,11 @@ p  { font-size: 15px; line-height: 22px; }
 
 #loading {
     background: var(--gradient-brain-break);
+    justify-content: center;
+}
+
+#loading h1 {
+    margin-bottom: 23px;
 }
 
 .bubble {
@@ -142,4 +154,70 @@ p  { font-size: 15px; line-height: 22px; }
 @keyframes load {
     from { width: 0; }
     to   { width: 100%; }
+}
+
+
+/* ========== REVEAL SCREEN ========== */
+
+#reveal {
+    background: var(--background);
+}
+
+.top-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.shuffle {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.buddy {
+    position: relative;
+    width: 135px;
+    height: 180px;
+}
+
+.buddy img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.hexagon {
+    width: 106px;
+    height: 80px;
+    border: none;
+    background: #e8ecf0;
+    color: var(--text-grey);
+    font-family: 'Catamaran', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    cursor: pointer;
+    /* use this shape as a stencil */
+    mask: url(assets/hexagon.svg) center / 100% 100%;
+}
+
+.hex-row {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: -16px;
+}
+
+.link {
+    margin-top: 26px;
+    background: none;
+    border: none;
+    color: var(--teal-dark);
+    font-family: 'Catamaran', sans-serif;
+    cursor: pointer;
 }
