@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Play Your Talent</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=8">
     <!-- the buddy in the logo colors as the tab icon, and as the app icon when saved to a phone home screen -->
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
     <!-- the app card for phones: name, icons and colors, and open it full screen without the browser bars -->
     <link rel="manifest" href="manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
@@ -106,16 +106,7 @@
             <div class="profile-band">
                 <button class="round-btn" id="closet-btn"><img src="assets/icons/closet.svg" alt="Closet"></button>
                 <div class="buddy profile-buddy">
-                    <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
-                    <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
-                    <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
-                    <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
-                    <img src="assets/buddy/white/feet.webp" alt="" class="feet">
-                    <img src="assets/buddy/white/body.webp" alt="" class="body">
-                    <img src="assets/buddy/white/spots.webp" alt="" class="spots">
-                    <img src="assets/buddy/white/ears.webp" alt="" class="ears">
-                    <img src="assets/buddy/white/hair.webp" alt="" class="hair">
-                    <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                    <img src="assets/looks/neza.webp" alt="" class="look">
                     <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
                 </div>
                 <button class="round-btn" id="share-btn">
@@ -498,7 +489,8 @@
         <div class="reward-stage">
             <img src="assets/buddy-balloon.webp" alt="Your buddy with its reward" id="reward-img">
         </div>
-        <button class="btn btn-teal" id="reward-yay">Yay! ✨</button>
+        <button class="btn btn-teal" id="reward-yay">Put it on! ✨</button>
+        <button class="btn btn-outline" id="reward-save">Save it in the closet</button>
     </dialog>
 
     <!-- drainer popup: same dialog system as the superpower popup, with 4 cards -->
@@ -540,16 +532,7 @@
 
         <div class="share-card" id="share-card">
             <div class="buddy share-buddy">
-                <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
-                <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
-                <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
-                <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
-                <img src="assets/buddy/white/feet.webp" alt="" class="feet">
-                <img src="assets/buddy/white/body.webp" alt="" class="body">
-                <img src="assets/buddy/white/spots.webp" alt="" class="spots">
-                <img src="assets/buddy/white/ears.webp" alt="" class="ears">
-                <img src="assets/buddy/white/hair.webp" alt="" class="hair">
-                <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                <img src="assets/looks/neza.webp" alt="" class="look">
                 <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
             </div>
             <div class="share-info">
@@ -611,24 +594,15 @@
 
         <div class="closet-stage">
             <div class="buddy closet-buddy">
-                <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
-                <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
-                <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
-                <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
-                <img src="assets/buddy/white/feet.webp" alt="" class="feet">
-                <img src="assets/buddy/white/body.webp" alt="" class="body">
-                <img src="assets/buddy/white/spots.webp" alt="" class="spots">
-                <img src="assets/buddy/white/ears.webp" alt="" class="ears">
-                <img src="assets/buddy/white/hair.webp" alt="" class="hair">
-                <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                <img src="assets/looks/neza.webp" alt="" class="look">
                 <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
             </div>
         </div>
 
         <div class="closet-items">
-            <div class="closet-item locked"><span class="item-circle">💡<span class="lock">🔒</span></span>Light bulb</div>
-            <div class="closet-item locked"><span class="item-circle">🧢<span class="lock">🔒</span></span>Coach cap</div>
-            <div class="closet-item locked"><span class="item-circle">🕶️<span class="lock">🔒</span></span>Sunglasses</div>
+            <button class="closet-item locked" id="item-bulb"><span class="item-circle">💡<span class="lock">🔒</span></span>Light bulb</button>
+            <button class="closet-item locked" id="item-cap"><span class="item-circle">🧢<span class="lock">🔒</span></span>Coach cap</button>
+            <button class="closet-item locked" id="item-glasses"><span class="item-circle">🕶️<span class="lock">🔒</span></span>Sunglasses</button>
             <button class="closet-item locked" id="item-balloon"><span class="item-circle">🎈<span class="lock">🔒</span></span>Balloon dog</button>
         </div>
 
@@ -636,6 +610,6 @@
         <button class="btn btn-teal" id="closet-keep">Keep this look ✨</button>
     </dialog>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>

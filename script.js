@@ -1,3 +1,38 @@
+// ========== FIT TO SCREEN ==========
+
+// how much the app is shrunk to fit the window (1 = normal size)
+let appScale = 1;
+
+// shrink the whole app so it fits the window without scrolling, like zoom to fit in figma
+function fitToScreen() {
+    if (window.innerWidth < 600) {
+        // phone: shrink to fit the height, then make the app exactly as wide and tall as the phone, so there are no empty strips
+        appScale = Math.min(1, window.innerHeight / 852);
+        document.body.style.width = window.innerWidth / appScale + 'px';
+        document.body.style.height = window.innerHeight / appScale + 'px';
+    } else {
+        // computer: the phone frame keeps its figma size and shrinks to fit, with 40px space around it
+        document.body.style.width = '';
+        document.body.style.height = '';
+        appScale = Math.min(1, (window.innerHeight - 40) / document.body.offsetHeight);
+    }
+    document.body.style.transform = 'scale(' + appScale + ')';
+    document.documentElement.style.setProperty('--app-scale', appScale);
+}
+
+fitToScreen();
+window.addEventListener('resize', fitToScreen);
+
+// turns a spot on the screen into a spot inside the shrunk app, so the drops still land on the right body part
+function spotInApp(x, y) {
+    const app = document.body.getBoundingClientRect();
+    return {
+        x: (x - app.left) / appScale - document.body.clientLeft,
+        y: (y - app.top) / appScale - document.body.clientTop
+    };
+}
+
+
 // ========== ACTIVE SCREEN SETUP ==========
 
 // switch the active screen mode from loading to reveal in 10s
@@ -33,12 +68,15 @@ function showScreen(id) {
 // summary, superpower, watch and tryThis are the texts for the read more popup
 const neza = {
     name: 'Neza',
-    // the flat buddy pictures in this person's colors (talent mix popup, hibernate, goals and the reward)
+    // the flat buddy pictures in this person's colors (profile, talent mix popup, hibernate, goals and the rewards)
     pictures: {
         arms: 'assets/buddy-arms.webp',
         sleeping: 'assets/buddy-sleeping.webp',
         training: 'assets/buddy-training.webp',
-        balloon: 'assets/buddy-balloon.webp'
+        balloon: 'assets/buddy-balloon.webp',
+        bulb: 'assets/looks/neza-bulb.webp',
+        cap: 'assets/looks/neza-cap.webp',
+        glasses: 'assets/looks/neza-glasses.webp'
     },
     // the sentence under the name on the profile card
     about: 'A curious idea machine who sees how everything connects, lifts others up and keeps the good vibes going ✨',
@@ -300,7 +338,10 @@ const freya = {
         arms: 'assets/buddy-arms-freya.webp',
         sleeping: 'assets/buddy-sleeping-freya.webp',
         training: 'assets/buddy-training-freya.webp',
-        balloon: 'assets/buddy-balloon-freya.webp'
+        balloon: 'assets/buddy-balloon-freya.webp',
+        bulb: 'assets/looks/freya-bulb.webp',
+        cap: 'assets/looks/freya-cap.webp',
+        glasses: 'assets/looks/freya-glasses.webp'
     },
     about: 'A warm team player who feels what others need and makes every group feel like home 💚',
     talents: [empathic, teamOriented, neza.talents[3], neza.talents[4], neza.talents[7], communicative, neza.talents[5], neza.talents[1], neza.talents[2], neza.talents[9]],
@@ -314,7 +355,10 @@ const thor = {
         arms: 'assets/buddy-arms-thor.webp',
         sleeping: 'assets/buddy-sleeping-thor.webp',
         training: 'assets/buddy-training-thor.webp',
-        balloon: 'assets/buddy-balloon-thor.webp'
+        balloon: 'assets/buddy-balloon-thor.webp',
+        bulb: 'assets/looks/thor-bulb.webp',
+        cap: 'assets/looks/thor-cap.webp',
+        glasses: 'assets/looks/thor-glasses.webp'
     },
     about: 'A focused go-getter who sets big goals, loves a challenge and never gives up 🎯',
     talents: [goalOriented, disciplined, neza.talents[8], neza.talents[9], analytical, neza.talents[0], neza.talents[1], neza.talents[6], competing, teamOriented],
@@ -403,8 +447,9 @@ hexagons.forEach(function (hexagon, i) {
         drop.style.background = 'var(--' + talent.colour + ')';
 
         const start = hexagon.getBoundingClientRect();
-        const startX = start.left + start.width / 2;
-        const startY = start.top + start.height / 2;
+        const startSpot = spotInApp(start.left + start.width / 2, start.top + start.height / 2);
+        const startX = startSpot.x;
+        const startY = startSpot.y;
         drop.style.left = startX + 'px';
         drop.style.top = startY + 'px';
         document.body.appendChild(drop);
@@ -412,8 +457,9 @@ hexagons.forEach(function (hexagon, i) {
         // find the exact spot of this body part on the buddy, and how far the drop has to fly to get there
         const part = bodyparts[i];
         const buddy = document.querySelector('.buddy').getBoundingClientRect();
-        const endX = buddy.left + buddy.width * part.x / 100;
-        const endY = buddy.top + buddy.height * part.y / 100;
+        const endSpot = spotInApp(buddy.left + buddy.width * part.x / 100, buddy.top + buddy.height * part.y / 100);
+        const endX = endSpot.x;
+        const endY = endSpot.y;
         const moveX = endX - startX;
         const moveY = endY - startY;
 
@@ -867,6 +913,14 @@ const rewards = {
     'goal-optimistic': 'cool sunglasses 🕶️'
 };
 
+// which closet item each goal unlocks
+const rewardItems = {
+    'goal-starter': 'balloon',
+    'goal-innovative': 'bulb',
+    'goal-developing': 'cap',
+    'goal-optimistic': 'glasses'
+};
+
 // 2 memory boxes: how many goals you reached (the streak) and which goal card you just marked as done
 let streak = 0;
 let currentGoal;
@@ -923,7 +977,7 @@ document.querySelectorAll('.goal-card').forEach(function (card) {
 
 const rewardPopup = document.getElementById('reward-popup');
 
-// fill the popup with this goal's reward, the balloon dog picture only for the starter goal
+// fill the popup with this goal's reward, and show the buddy wearing it
 function openRewardPopup() {
     let text = 'Your buddy got ' + rewards[currentGoal.id];
     if (streak === 0) {
@@ -933,17 +987,19 @@ function openRewardPopup() {
     }
     document.getElementById('reward-text').textContent = text;
 
-    if (currentGoal.id === 'goal-starter') {
-        document.getElementById('reward-img').src = person.pictures.balloon;
-    } else {
-        document.getElementById('reward-img').src = person.pictures.arms;
-    }
+    document.getElementById('reward-img').src = person.pictures[rewardItems[currentGoal.id]];
     rewardPopup.showModal();
 }
 
-// yay: close the popup, streak +1, and the card moves to trophies with what you got
-document.getElementById('reward-yay').addEventListener('click', function () {
+// close the popup, unlock the item in the closet (and put it on if you chose that), streak +1, and the card moves to trophies
+function finishGoal(putOn) {
     rewardPopup.close();
+
+    const item = rewardItems[currentGoal.id];
+    unlockItem(item);
+    if (putOn) {
+        setItem(item, true);
+    }
 
     streak = streak + 1;
     document.getElementById('streak').textContent = streak + ' 🔥';
@@ -968,15 +1024,21 @@ document.getElementById('reward-yay').addEventListener('click', function () {
     updateEmptyNotes();
     showGoalTab('trophies');
 
-    if (currentGoal.id === 'goal-starter') {
-        unlockBalloon();
-    }
     if (currentGoal.classList.contains('tour-focus')) {
         document.getElementById('tour-step-2').classList.add('hidden');
         document.getElementById('tour-step-3').classList.remove('hidden');
         document.getElementById('tab-training').classList.remove('tour-place');
         document.getElementById('tab-trophies').classList.add('tour-place');
     }
+}
+
+// put it on: the buddy wears the reward right away. save it: it waits in the closet
+document.getElementById('reward-yay').addEventListener('click', function () {
+    finishGoal(true);
+});
+
+document.getElementById('reward-save').addEventListener('click', function () {
+    finishGoal(false);
 });
 
 
@@ -1012,39 +1074,62 @@ document.getElementById('tour-done').addEventListener('click', function () {
 
 const closetSheet = document.getElementById('closet-sheet');
 
-// 2 memory boxes: is the balloon dog unlocked, and is the buddy wearing it
-let balloonUnlocked = false;
-let wearingBalloon = false;
+// the closet notebook: for each item, is it unlocked and is the buddy wearing it
+const closet = {
+    balloon: { unlocked: false, wearing: false },
+    bulb: { unlocked: false, wearing: false },
+    cap: { unlocked: false, wearing: false },
+    glasses: { unlocked: false, wearing: false }
+};
 
-// put the balloon dog on or off on every buddy (profile, share card and closet) at once
-function setBalloon(on) {
-    wearingBalloon = on;
-    document.querySelectorAll('.balloon-layer').forEach(function (balloon) {
+// put an item on or off on every buddy (profile, share card and closet) at once: the balloon dog is its own picture, the other items change the look picture
+function setItem(item, on) {
+    closet[item].wearing = on;
+    document.querySelectorAll('.' + item + '-layer').forEach(function (layer) {
         if (on) {
-            balloon.classList.remove('hidden');
+            layer.classList.remove('hidden');
         } else {
-            balloon.classList.add('hidden');
+            layer.classList.add('hidden');
         }
     });
+    showLook();
     if (on) {
-        document.getElementById('item-balloon').classList.add('wearing');
+        document.getElementById('item-' + item).classList.add('wearing');
     } else {
-        document.getElementById('item-balloon').classList.remove('wearing');
+        document.getElementById('item-' + item).classList.remove('wearing');
     }
 }
 
-// reaching the starter goal unlocks the balloon dog and the buddy puts it on right away
-function unlockBalloon() {
-    balloonUnlocked = true;
-    document.getElementById('item-balloon').classList.remove('locked');
-    setBalloon(true);
+// pick the look picture that fits what the buddy is wearing (one picture for every mix, like the 8 closet pictures in figma)
+function showLook() {
+    let look = person.name.toLowerCase();
+    if (closet.bulb.wearing) {
+        look = look + '-bulb';
+    }
+    if (closet.cap.wearing) {
+        look = look + '-cap';
+    }
+    if (closet.glasses.wearing) {
+        look = look + '-glasses';
+    }
+    document.querySelectorAll('.look').forEach(function (buddy) {
+        buddy.src = 'assets/looks/' + look + '.webp';
+    });
 }
 
-// tap the balloon dog in the closet: if it is unlocked, put it on or take it off (! means the opposite)
-document.getElementById('item-balloon').addEventListener('click', function () {
-    if (balloonUnlocked) {
-        setBalloon(!wearingBalloon);
-    }
+// reaching a goal unlocks its item in the closet
+function unlockItem(item) {
+    closet[item].unlocked = true;
+    document.getElementById('item-' + item).classList.remove('locked');
+}
+
+// tap an item in the closet: if it is unlocked, put it on or take it off (! means the opposite)
+['balloon', 'bulb', 'cap', 'glasses'].forEach(function (item) {
+    document.getElementById('item-' + item).addEventListener('click', function () {
+        if (closet[item].unlocked) {
+            setItem(item, !closet[item].wearing);
+        }
+    });
 });
 
 document.getElementById('closet-btn').addEventListener('click', function () {
@@ -1208,6 +1293,7 @@ function fillPerson() {
     countTalentMix();
 
     // swap the flat pictures to this person's colors
+    showLook();
     document.querySelector('.mix-band img').src = person.pictures.arms;
     document.querySelector('.sleeping-buddy').src = person.pictures.sleeping;
     document.querySelector('.goals-hero img').src = person.pictures.training;
