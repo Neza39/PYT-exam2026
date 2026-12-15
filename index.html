@@ -108,6 +108,7 @@
                     <img src="assets/buddy/white/ears.webp" alt="" class="ears">
                     <img src="assets/buddy/white/hair.webp" alt="" class="hair">
                     <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                    <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
                 </div>
                 <button class="round-btn" id="share-btn">
                     <span class="guide-bubble bubble-below hidden" id="share-bubble">Show off your buddy ✨</span>
@@ -171,10 +172,197 @@
             </div>
         </div>
 
-        <!-- goals tour spotlight: a dark layer over the profile, only the goals button in the navbar stays bright on top of it -->
-        <div class="spotlight hidden" id="train-spotlight">
-            <button class="link btn-font skip" id="skip-tour">Skip the tour, I got this 😎</button>
+    </section>
+
+    <!-- goals screen: header with the streak, hero card, 3 tabs and one goal list per tab -->
+    <section id="goals" class="screen">
+        <div class="goals-header">
+            <h2>My goals 🎯</h2>
+            <span class="streak" id="streak">0 🔥</span>
         </div>
+
+        <div class="goals-hero">
+            <img src="assets/buddy-training.webp" alt="Buddy training with dumbbells">
+            <div>
+                <h3>Train your talents and watch your buddy grow 💪</h3>
+                <p class="streak-note label-font bold">🔥 Reach a goal every week to grow your streak</p>
+            </div>
+        </div>
+
+        <div class="tabs goal-tabs">
+            <button class="tab tab-active" id="tab-explore">Explore ✨</button>
+            <button class="tab" id="tab-training">Training 💪</button>
+            <button class="tab" id="tab-trophies">Trophies 🏆</button>
+        </div>
+
+        <div class="goal-list" id="list-explore">
+            <button class="btn btn-outline own-goal">+ Create your own goal</button>
+            <h3>Pick a goal</h3>
+            <div class="card-stack" id="explore-cards">
+                <div class="goal-card" id="goal-starter" style="--goal: var(--purple)">
+                    <span class="goal-emoji" style="background: color-mix(in srgb, var(--purple) 20%, white)">🎨</span>
+                    <div class="goal-text">
+                        <p class="bold">Discover your talent mix</p>
+                        <p class="goal-tag" style="color: var(--teal-dark)">Starter goal</p>
+                    </div>
+                    <button class="add-btn">Add</button>
+                    <div class="training-extra">
+                        <div class="goal-progress">
+                            <span class="goal-bar"><span class="goal-fill" style="width: 100%"></span></span>
+                            <span class="label-font goal-count">Done ✓</span>
+                        </div>
+                        <p class="label-font bold">Reach it this week for your first 🔥</p>
+                    </div>
+                </div>
+                <div class="tour-bubble hidden" id="tour-step-1">
+                    <p class="tour-title">Start here! ✨</p>
+                    <p>You already did this goal when you revealed your talents. Tap Add to set it.</p>
+                </div>
+                <div class="goal-card" id="goal-innovative" style="--goal: var(--blue)">
+                    <span class="goal-emoji" style="background: color-mix(in srgb, var(--blue) 20%, white)">💡</span>
+                    <div class="goal-text">
+                        <p class="bold">Put 3 ideas in your idea bank this week</p>
+                        <p class="goal-tag" style="color: #499db5">Innovative</p>
+                    </div>
+                    <button class="add-btn">Add</button>
+                    <div class="training-extra">
+                        <div class="goal-progress">
+                            <span class="goal-bar"><span class="goal-fill" style="width: 0%"></span></span>
+                            <span class="label-font goal-count">0 of 3 ideas</span>
+                        </div>
+                        <p class="label-font bold">Reach it this week for your first 🔥</p>
+                        <p class="label-font goal-tip">Ask yourself: “Is it time for a new idea, or to finish the last one?”</p>
+                    </div>
+                </div>
+                <div class="goal-card" id="goal-developing" style="--goal: var(--green)">
+                    <span class="goal-emoji" style="background: color-mix(in srgb, var(--green) 20%, white)">🌱</span>
+                    <div class="goal-text">
+                        <p class="bold">Give a friend concrete praise 3 times this week</p>
+                        <p class="goal-tag" style="color: #57a28e">Developing</p>
+                    </div>
+                    <button class="add-btn">Add</button>
+                    <div class="training-extra">
+                        <div class="goal-progress">
+                            <span class="goal-bar"><span class="goal-fill" style="width: 0%"></span></span>
+                            <span class="label-font goal-count">0 of 3 notes</span>
+                        </div>
+                        <p class="label-font bold">Reach it this week for your first 🔥</p>
+                        <p class="label-font goal-tip">Ask yourself: “Has the other person asked to be helped?”</p>
+                    </div>
+                </div>
+                <div class="goal-card" id="goal-optimistic" style="--goal: var(--orange)">
+                    <span class="goal-emoji" style="background: color-mix(in srgb, var(--orange) 20%, white)">☀️</span>
+                    <div class="goal-text">
+                        <p class="bold">Listen to a friend’s worry before saying “it’ll be fine”</p>
+                        <p class="goal-tag" style="color: #c87f1d">Optimistic</p>
+                    </div>
+                    <button class="add-btn">Add</button>
+                    <div class="training-extra">
+                        <div class="goal-progress">
+                            <span class="goal-bar"><span class="goal-fill" style="width: 0%"></span></span>
+                            <span class="label-font goal-count">0 of 1 this week</span>
+                        </div>
+                        <p class="label-font bold">Reach it this week for your first 🔥</p>
+                        <p class="label-font goal-tip">Ask yourself: “Is this worth fighting for in the long run?”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="goal-list hidden" id="list-training">
+            <h3>Your training</h3>
+            <p class="empty-note label-font" id="training-empty">Add a goal in Explore to start training 💪</p>
+            <div class="card-stack" id="training-cards"></div>
+            <div class="tour-bubble hidden" id="tour-step-2">
+                <p class="tour-title">It moved to Training 💪</p>
+                <p>Goals you work on live here. You already did this one, so tap “Mark as done” to get your first reward!</p>
+            </div>
+        </div>
+
+        <div class="goal-list hidden" id="list-trophies">
+            <h3>Your trophies</h3>
+            <p class="empty-note label-font" id="trophies-empty">Reach a goal to win your first trophy 🏆</p>
+            <div class="card-stack" id="trophy-cards"></div>
+            <div class="tour-bubble hidden" id="tour-step-3">
+                <p class="tour-title">Your first trophy! 🏆</p>
+                <p>Every goal you reach lands in Trophies, with new gear for your buddy and a bigger 🔥 streak. Now pick your next goal in Explore ✨</p>
+                <button class="btn btn-teal" id="tour-done">Let’s go!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- goal screens: the idea bank and the praise diary are built the same way, the js fills them with the same recipes -->
+    <section id="idea-bank" class="screen journal">
+        <div class="journal-top">
+            <button class="back" id="ideas-back">‹</button>
+            <h1>Idea bank 💡</h1>
+        </div>
+        <p class="journal-sub">Put 3 ideas in your idea bank this week · Innovative</p>
+
+        <div class="level-card" style="background: #dbf0f7; --bar: var(--blue)">
+            <div class="level-row">
+                <span class="level-chip" style="color: #499db5" id="ideas-level">Innovation level 1</span>
+                <span class="bold" id="ideas-count">0 of 3 ideas</span>
+            </div>
+            <div class="level-bars">
+                <span class="level-bar" id="ideas-bar-1"></span>
+                <span class="level-bar" id="ideas-bar-2"></span>
+                <span class="level-bar" id="ideas-bar-3"></span>
+            </div>
+            <p class="label-font">Ask yourself: “Is it time for a new idea, or to finish the last one?”</p>
+        </div>
+
+        <div class="write-card">
+                <input class="field" type="text" id="ideas-text" placeholder="Type your idea…">
+            <button class="btn save-btn" id="ideas-save">Save idea 💡</button>
+        </div>
+
+        <h3>Your ideas</h3>
+            <p class="slot" id="ideas-slot-1">Idea 1</p>
+            <p class="slot" id="ideas-slot-2">Idea 2</p>
+            <p class="slot" id="ideas-slot-3">Idea 3</p>
+
+        <div class="past hidden" id="ideas-past">
+        </div>
+
+        <button class="btn" id="ideas-achieved">Goal achieved 🏆</button>
+    </section>
+
+    <section id="praise-diary" class="screen journal">
+        <div class="journal-top">
+            <button class="back" id="notes-back">‹</button>
+            <h1>Praise diary 🌱</h1>
+        </div>
+        <p class="journal-sub">Give a friend concrete praise 3 times this week · Developing</p>
+
+        <div class="level-card" style="background: #dff3ec; --bar: var(--green)">
+            <div class="level-row">
+                <span class="level-chip" style="color: #57a28e" id="notes-level">Developing level 1</span>
+                <span class="bold" id="notes-count">0 of 3 notes</span>
+            </div>
+            <div class="level-bars">
+                <span class="level-bar" id="notes-bar-1"></span>
+                <span class="level-bar" id="notes-bar-2"></span>
+                <span class="level-bar" id="notes-bar-3"></span>
+            </div>
+            <p class="label-font">Write who and what you want to say. Then tell them for real!</p>
+        </div>
+
+        <div class="write-card">
+                <input class="field" type="text" id="notes-friend" placeholder="Which friend?">
+                <input class="field" type="text" id="notes-text" placeholder="What do you want to tell them?">
+            <button class="btn save-btn" id="notes-save">Save note 🌱</button>
+        </div>
+
+        <h3>Your notes</h3>
+            <p class="slot" id="notes-slot-1">Note 1</p>
+            <p class="slot" id="notes-slot-2">Note 2</p>
+            <p class="slot" id="notes-slot-3">Note 3</p>
+
+        <div class="past hidden" id="notes-past">
+        </div>
+
+        <button class="btn" id="notes-achieved">Goal achieved 🏆</button>
     </section>
 
     <!-- one navbar for all screens: hidden on the loading screen, js shows it after -->
@@ -201,6 +389,11 @@
             Settings
         </button>
     </nav>
+
+    <!-- tour spotlight: one dark layer for the whole app, the thing the tour points at sits on top of it -->
+    <div class="spotlight hidden" id="train-spotlight">
+        <button class="link btn-font skip" id="skip-tour">Skip the tour, I got this 😎</button>
+    </div>
 
     <!-- ========== MODALS ========== -->
 
@@ -285,6 +478,17 @@
         </div>
     </dialog>
 
+    <!-- goal reached popup: shows what your buddy got, the picture changes per goal -->
+    <dialog class="popup reward" id="reward-popup">
+        <p class="reward-emojis">🎉 ✨ 🎊</p>
+        <h2 class="bold">Goal reached!</h2>
+        <p id="reward-text"></p>
+        <div class="reward-stage">
+            <img src="assets/buddy-balloon.webp" alt="Your buddy with its reward" id="reward-img">
+        </div>
+        <button class="btn btn-teal" id="reward-yay">Yay! ✨</button>
+    </dialog>
+
     <!-- drainer popup: same dialog system as the superpower popup, with 4 cards -->
     <dialog class="popup" id="drainer-popup">
         <button class="close" id="drainer-close">✕</button>
@@ -334,6 +538,7 @@
                 <img src="assets/buddy/white/ears.webp" alt="" class="ears">
                 <img src="assets/buddy/white/hair.webp" alt="" class="hair">
                 <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
             </div>
             <div class="share-info">
                 <h2 class="bold" id="share-name"></h2>
@@ -383,6 +588,40 @@
                 X
             </div>
         </div>
+    </dialog>
+
+    <!-- closet: a bottom sheet like share, with a fourth layered buddy that can wear the balloon dog -->
+    <dialog class="sheet closet" id="closet-sheet">
+        <span class="handle"></span>
+        <button class="close" id="closet-close">✕</button>
+        <h2 class="bold">Buddy’s closet <img src="assets/icons/closet.svg" alt=""></h2>
+        <p class="label-font">Tap items to put them on or off. Wear as many as you like!</p>
+
+        <div class="closet-stage">
+            <div class="buddy closet-buddy">
+                <img src="assets/buddy/white/arm-left.webp" alt="" class="arm-left">
+                <img src="assets/buddy/white/arm-right.webp" alt="" class="arm-right">
+                <img src="assets/buddy/white/leg-left.webp" alt="" class="leg-left">
+                <img src="assets/buddy/white/leg-right.webp" alt="" class="leg-right">
+                <img src="assets/buddy/white/feet.webp" alt="" class="feet">
+                <img src="assets/buddy/white/body.webp" alt="" class="body">
+                <img src="assets/buddy/white/spots.webp" alt="" class="spots">
+                <img src="assets/buddy/white/ears.webp" alt="" class="ears">
+                <img src="assets/buddy/white/hair.webp" alt="" class="hair">
+                <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
+                <img src="assets/balloon-dog.webp" alt="" class="balloon-layer hidden">
+            </div>
+        </div>
+
+        <div class="closet-items">
+            <div class="closet-item locked"><span class="item-circle">💡<span class="lock">🔒</span></span>Light bulb</div>
+            <div class="closet-item locked"><span class="item-circle">🧢<span class="lock">🔒</span></span>Coach cap</div>
+            <div class="closet-item locked"><span class="item-circle">🕶️<span class="lock">🔒</span></span>Sunglasses</div>
+            <button class="closet-item locked" id="item-balloon"><span class="item-circle">🎈<span class="lock">🔒</span></span>Balloon dog</button>
+        </div>
+
+        <p class="caption-font">🔒 Locked items unlock when you reach their goal</p>
+        <button class="btn btn-teal" id="closet-keep">Keep this look ✨</button>
     </dialog>
 
     <script src="script.js"></script>

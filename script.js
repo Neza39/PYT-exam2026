@@ -19,7 +19,7 @@ function showScreen(id) {
     if (id === 'profile') {
         document.getElementById('nav-profile').classList.add('nav-active');
     }
-    if (id === 'goals') {
+    if (id === 'goals' || id === 'idea-bank' || id === 'praise-diary') {
         document.getElementById('nav-goals').classList.add('nav-active');
     }
 }
@@ -641,6 +641,20 @@ function endGuide() {
     document.getElementById('nav-goals').classList.remove('float', 'guiding');
     document.getElementById('goals-bubble').classList.add('hidden');
     document.getElementById('train-spotlight').classList.add('hidden');
+    document.querySelectorAll('.tour-bubble').forEach(function (bubble) {
+        bubble.classList.add('hidden');
+    });
+    const focus = document.querySelector('.tour-focus');
+    if (focus) {
+        focus.classList.remove('tour-focus');
+    }
+    const place = document.querySelector('.tour-place');
+    if (place) {
+        place.classList.remove('tour-place');
+    }
+    document.querySelectorAll('.goal-card .float').forEach(function (button) {
+        button.classList.remove('float');
+    });
 }
 
 // skip: turn the spotlight off and remember it, so the goals guide steps are skipped too
@@ -682,4 +696,366 @@ document.getElementById('nav-profile').addEventListener('click', function () {
     revealEverything();
     showScreen('profile');
     startShareGuide();
+});
+
+
+// ========== GOALS ==========
+
+// goals in the navbar opens the goals screen
+document.getElementById('nav-goals').addEventListener('click', function () {
+    showScreen('goals');
+    startGoalsTour();
+});
+
+// the 3 goal tabs: turn all tabs and lists off, then turn on the tapped one (same idea as the navbar)
+const goalTabs = ['explore', 'training', 'trophies'];
+
+function showGoalTab(name) {
+    goalTabs.forEach(function (tab) {
+        document.getElementById('tab-' + tab).classList.remove('tab-active');
+        document.getElementById('list-' + tab).classList.add('hidden');
+    });
+    document.getElementById('tab-' + name).classList.add('tab-active');
+    document.getElementById('list-' + name).classList.remove('hidden');
+}
+
+goalTabs.forEach(function (tab) {
+    document.getElementById('tab-' + tab).addEventListener('click', function () {
+        showGoalTab(tab);
+    });
+});
+
+
+// what your buddy gets for each goal (the card id is the label, like in the groups list)
+const rewards = {
+    'goal-starter': 'a balloon dog 🎈',
+    'goal-innovative': 'a light bulb headband 💡',
+    'goal-developing': 'a coach cap with whistle 🧢',
+    'goal-optimistic': 'cool sunglasses 🕶️'
+};
+
+// 2 memory boxes: how many goals you reached (the streak) and which goal card you just marked as done
+let streak = 0;
+let currentGoal;
+
+// show the grey hint in training and trophies only when that list is empty
+function updateEmptyNotes() {
+    if (document.getElementById('training-cards').children.length > 0) {
+        document.getElementById('training-empty').classList.add('hidden');
+    } else {
+        document.getElementById('training-empty').classList.remove('hidden');
+    }
+    if (document.getElementById('trophy-cards').children.length > 0) {
+        document.getElementById('trophies-empty').classList.add('hidden');
+    }
+}
+
+// every goal card has one button that does 3 jobs:
+// add moves the card to training, then the same button says mark as done and opens the reward popup,
+// or for the idea bank and praise diary goals it says open, and opens that goal's own screen
+document.querySelectorAll('.goal-card').forEach(function (card) {
+    const button = card.querySelector('.add-btn');
+    button.addEventListener('click', function () {
+        const journal = journalFor(card);
+        if (button.classList.contains('open-btn')) {
+            showScreen(journals[journal].screen);
+        } else if (button.classList.contains('done-btn')) {
+            currentGoal = card;
+            openRewardPopup();
+        } else {
+            document.getElementById('training-cards').appendChild(card);
+            card.classList.add('in-training');
+            if (journal) {
+                button.textContent = journals[journal].open;
+                button.classList.add('open-btn');
+                updateJournalCount(journal);
+            } else {
+                button.textContent = 'Mark as done ✓';
+                button.classList.add('done-btn');
+            }
+            updateEmptyNotes();
+            showGoalTab('training');
+            if (card.classList.contains('tour-focus')) {
+                document.getElementById('tour-step-1').classList.add('hidden');
+                document.getElementById('tour-step-2').classList.remove('hidden');
+                document.getElementById('tab-explore').classList.remove('tour-place');
+                document.getElementById('tab-training').classList.add('tour-place');
+            }
+        }
+    });
+});
+
+
+// ========== GOAL REACHED POPUP ==========
+
+const rewardPopup = document.getElementById('reward-popup');
+
+// fill the popup with this goal's reward, the balloon dog picture only for the starter goal
+function openRewardPopup() {
+    let text = 'Your buddy got ' + rewards[currentGoal.id];
+    if (streak === 0) {
+        text = text + '\nand your first streak 🔥';
+    } else {
+        text = text + '\nand your streak grows 🔥';
+    }
+    document.getElementById('reward-text').textContent = text;
+
+    if (currentGoal.id === 'goal-starter') {
+        document.getElementById('reward-img').src = 'assets/buddy-balloon.webp';
+    } else {
+        document.getElementById('reward-img').src = 'assets/buddy-arms.webp';
+    }
+    rewardPopup.showModal();
+}
+
+// yay: close the popup, streak +1, and the card moves to trophies with what you got
+document.getElementById('reward-yay').addEventListener('click', function () {
+    rewardPopup.close();
+
+    streak = streak + 1;
+    document.getElementById('streak').textContent = streak + ' 🔥';
+
+    // the idea bank and praise diary goals are ongoing: they get a trophy copy and the next level starts
+    const journal = journalFor(currentGoal);
+    if (journal) {
+        addTrophyCopy(currentGoal);
+        nextLevel(journal);
+        return;
+    }
+
+    currentGoal.querySelector('.add-btn').remove();
+    currentGoal.classList.remove('in-training');
+    currentGoal.querySelector('.goal-tag').textContent = 'You got: ' + rewards[currentGoal.id];
+    const trophy = document.createElement('span');
+    trophy.className = 'trophy';
+    trophy.textContent = '🏆';
+    currentGoal.appendChild(trophy);
+
+    document.getElementById('trophy-cards').appendChild(currentGoal);
+    updateEmptyNotes();
+    showGoalTab('trophies');
+
+    if (currentGoal.id === 'goal-starter') {
+        unlockBalloon();
+    }
+    if (currentGoal.classList.contains('tour-focus')) {
+        document.getElementById('tour-step-2').classList.add('hidden');
+        document.getElementById('tour-step-3').classList.remove('hidden');
+        document.getElementById('tab-training').classList.remove('tour-place');
+        document.getElementById('tab-trophies').classList.add('tour-place');
+    }
+});
+
+
+// ========== GOALS TOUR STEPS ==========
+
+// memory box: did the goals tour already run
+let goalsTourDone = false;
+
+// first time on goals: the starter card glows on top of the dark layer, its add button floats, and bubble 1 shows
+// step 2 (after add) and step 3 (after yay) are switched on in the add and yay code above
+function startGoalsTour() {
+    if (goalsTourDone || tourSkipped) {
+        return;
+    }
+    goalsTourDone = true;
+    showGoalTab('explore');
+    const starter = document.getElementById('goal-starter');
+    starter.classList.add('tour-focus');
+    starter.querySelector('.add-btn').classList.add('float');
+    document.getElementById('tour-step-1').classList.remove('hidden');
+    document.getElementById('tab-explore').classList.add('tour-place');
+    document.getElementById('train-spotlight').classList.remove('hidden');
+}
+
+// let's go: the tour is over, lights back on, and back to explore to pick the next goal
+document.getElementById('tour-done').addEventListener('click', function () {
+    endGuide();
+    showGoalTab('explore');
+});
+
+
+// ========== CLOSET ==========
+
+const closetSheet = document.getElementById('closet-sheet');
+
+// 2 memory boxes: is the balloon dog unlocked, and is the buddy wearing it
+let balloonUnlocked = false;
+let wearingBalloon = false;
+
+// put the balloon dog on or off on every buddy (profile, share card and closet) at once
+function setBalloon(on) {
+    wearingBalloon = on;
+    document.querySelectorAll('.balloon-layer').forEach(function (balloon) {
+        if (on) {
+            balloon.classList.remove('hidden');
+        } else {
+            balloon.classList.add('hidden');
+        }
+    });
+    if (on) {
+        document.getElementById('item-balloon').classList.add('wearing');
+    } else {
+        document.getElementById('item-balloon').classList.remove('wearing');
+    }
+}
+
+// reaching the starter goal unlocks the balloon dog and the buddy puts it on right away
+function unlockBalloon() {
+    balloonUnlocked = true;
+    document.getElementById('item-balloon').classList.remove('locked');
+    setBalloon(true);
+}
+
+// tap the balloon dog in the closet: if it is unlocked, put it on or take it off (! means the opposite)
+document.getElementById('item-balloon').addEventListener('click', function () {
+    if (balloonUnlocked) {
+        setBalloon(!wearingBalloon);
+    }
+});
+
+document.getElementById('closet-btn').addEventListener('click', function () {
+    closetSheet.showModal();
+});
+
+document.getElementById('closet-close').addEventListener('click', function () {
+    closetSheet.close();
+});
+
+document.getElementById('closet-keep').addEventListener('click', function () {
+    closetSheet.close();
+});
+
+
+// ========== GOAL SCREENS (IDEA BANK + PRAISE DIARY) ==========
+
+// a notebook for each goal screen: which goal card it belongs to, its words, and 2 memory boxes (count and level)
+const journals = {
+    ideas: {
+        goal: 'goal-innovative',
+        screen: 'idea-bank',
+        open: 'Open your idea bank ›',
+        tag: 'Innovative',
+        level: 'Innovation level ',
+        unit: 'ideas',
+        slot: 'Idea',
+        emoji: '💡',
+        count: 0,
+        round: 1
+    },
+    notes: {
+        goal: 'goal-developing',
+        screen: 'praise-diary',
+        open: 'Open your praise diary ›',
+        tag: 'Developing',
+        level: 'Developing level ',
+        unit: 'notes',
+        slot: 'Note',
+        emoji: '💬',
+        count: 0,
+        round: 1
+    }
+};
+
+// which goal screen belongs to this card: ideas, notes, or nothing (null) for the other goals
+function journalFor(card) {
+    if (card.id === journals.ideas.goal) {
+        return 'ideas';
+    }
+    if (card.id === journals.notes.goal) {
+        return 'notes';
+    }
+    return null;
+}
+
+// write "1 of 3 ideas" on the goal screen and on its training card, fill the card bar, and show the level on the card
+function updateJournalCount(name) {
+    const j = journals[name];
+    const card = document.getElementById(j.goal);
+    document.getElementById(name + '-count').textContent = j.count + ' of 3 ' + j.unit;
+    card.querySelector('.goal-count').textContent = j.count + ' of 3 ' + j.unit;
+    card.querySelector('.goal-fill').style.width = j.count / 3 * 100 + '%';
+    let level = j.level + j.round;
+    if (j.round > 1) {
+        level = level + ' 🌟';
+    }
+    card.querySelector('.goal-tag').textContent = level;
+}
+
+// save: take the typed text, put it in the next empty slot, fill one bar, and empty the input fields
+function saveEntry(name) {
+    const j = journals[name];
+    let text = document.getElementById(name + '-text').value;
+    if (text === '' || j.count === 3) {
+        return;
+    }
+    if (name === 'notes') {
+        text = document.getElementById('notes-friend').value + ': “' + text + '”';
+        document.getElementById('notes-friend').value = '';
+    }
+    document.getElementById(name + '-text').value = '';
+
+    j.count = j.count + 1;
+    const slot = document.getElementById(name + '-slot-' + j.count);
+    slot.textContent = j.emoji + ' ' + text;
+    slot.classList.add('filled');
+    document.getElementById(name + '-bar-' + j.count).classList.add('filled');
+    updateJournalCount(name);
+}
+
+// the reached goal gets a copy in trophies, the real card stays in training because the goal goes on
+function addTrophyCopy(card) {
+    const copy = card.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.classList.remove('in-training');
+    copy.querySelector('.add-btn').remove();
+    copy.querySelector('.goal-tag').textContent = 'You got: ' + rewards[card.id];
+    const trophy = document.createElement('span');
+    trophy.className = 'trophy';
+    trophy.textContent = '🏆';
+    copy.appendChild(trophy);
+    document.getElementById('trophy-cards').appendChild(copy);
+    updateEmptyNotes();
+}
+
+// next level: the filled slots move to the past list under "level 1 ideas ✓", the slots and bars start empty again
+function nextLevel(name) {
+    const j = journals[name];
+    const past = document.getElementById(name + '-past');
+    const title = document.createElement('h3');
+    title.textContent = 'Level ' + j.round + ' ' + j.unit + ' ✓';
+    past.appendChild(title);
+
+    for (let n = 1; n <= 3; n = n + 1) {
+        const slot = document.getElementById(name + '-slot-' + n);
+        if (slot.classList.contains('filled')) {
+            const saved = document.createElement('p');
+            saved.className = 'slot filled';
+            saved.textContent = slot.textContent;
+            past.appendChild(saved);
+        }
+        slot.textContent = j.slot + ' ' + n;
+        slot.classList.remove('filled');
+        document.getElementById(name + '-bar-' + n).classList.remove('filled');
+    }
+    past.classList.remove('hidden');
+
+    j.round = j.round + 1;
+    j.count = 0;
+    document.getElementById(name + '-level').textContent = j.level + j.round + ' 🌟';
+    updateJournalCount(name);
+}
+
+// wire both goal screens with the same recipes: save, goal achieved and back
+['ideas', 'notes'].forEach(function (name) {
+    document.getElementById(name + '-save').addEventListener('click', function () {
+        saveEntry(name);
+    });
+    document.getElementById(name + '-achieved').addEventListener('click', function () {
+        currentGoal = document.getElementById(journals[name].goal);
+        openRewardPopup();
+    });
+    document.getElementById(name + '-back').addEventListener('click', function () {
+        showScreen('goals');
+    });
 });

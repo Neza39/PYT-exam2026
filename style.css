@@ -197,6 +197,13 @@ p  { font-size: 15px; line-height: 22px; }
     width: 100%;
 }
 
+/* the balloon dog is a smaller picture held next to the buddy (not a full size layer), so it gets its own place and size */
+.buddy .balloon-layer {
+    top: 1%;
+    left: 84%;
+    width: 58%;
+}
+
 .fade-in {
     animation: fade-in 0.8s ease-out;
 }
@@ -559,6 +566,328 @@ p  { font-size: 15px; line-height: 22px; }
 }
 
 
+/* ========== GOALS SCREEN ========== */
+
+/* same frame as the profile: scrolls, space for the navbar, and the texts start on the left */
+#goals {
+    background: var(--background);
+    padding: 14px 16px 110px;
+    gap: 16px;
+    align-items: stretch;
+    text-align: left;
+    color: var(--navy);
+}
+
+/* title in the middle, the streak counter pinned to the right */
+.goals-header {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 38px;
+}
+
+.streak {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 5px 12px;
+    border-radius: 16px;
+    background: #fff2e0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.goals-hero {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--white);
+}
+
+.goals-hero img {
+    width: 108px;
+}
+
+.goals-hero h3 {
+    font-size: 17px;
+    line-height: 22px;
+    margin-bottom: 10px;
+}
+
+.streak-note {
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: #fff2e0;
+}
+
+/* the same tabs as on the profile, but they should not stretch tall in this column */
+.goal-tabs {
+    flex: none;
+}
+
+.goal-list {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.own-goal {
+    width: 100%;
+}
+
+.card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* a goal card: emoji circle, the text in the middle (takes all space left) and the button on the right */
+.goal-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.goal-emoji {
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.goal-text {
+    flex: 1;
+}
+
+.goal-tag {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.add-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 16px;
+    background: #1c9eb8;
+    color: var(--white);
+    font-family: 'Catamaran', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.empty-note {
+    color: var(--text-grey);
+}
+
+
+/* the mark as done button: white with a teal outline, so it looks different from add */
+.done-btn {
+    background: var(--white);
+    color: #1c9eb8;
+    border: 1.5px solid #1c9eb8;
+}
+
+/* the trophy on a reached goal sits where the button was */
+.trophy {
+    font-size: 26px;
+}
+
+
+/* ========== TRAINING CARDS ========== */
+
+/* the extra lines on a goal card only show while the goal is in training */
+.training-extra {
+    display: none;
+}
+
+/* in training the card gets its light talent color (--goal is written on each card in the html),
+   wraps into rows, and the button goes full width at the bottom */
+.in-training {
+    flex-wrap: wrap;
+    background: color-mix(in srgb, var(--goal) 15%, white);
+}
+
+.in-training .goal-emoji {
+    background: var(--white) !important;
+}
+
+.in-training .training-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-basis: 100%;
+}
+
+.in-training .add-btn {
+    order: 3;
+    flex-basis: 100%;
+    height: 44px;
+    font-size: 15px;
+}
+
+.goal-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.goal-bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.goal-fill {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--goal);
+}
+
+.goal-tip {
+    color: var(--text-grey);
+}
+
+
+/* ========== GOAL SCREENS (IDEA BANK + PRAISE DIARY) ========== */
+
+/* the open button on a training card is a full teal button */
+.open-btn {
+    background: #14b0cc;
+}
+
+.journal {
+    background: var(--background);
+    padding: 14px 16px 110px;
+    gap: 14px;
+    align-items: stretch;
+    text-align: left;
+    color: var(--navy);
+}
+
+.journal-top {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.journal-sub {
+    color: var(--text-grey);
+}
+
+/* the level card: light talent color, the bar color comes from --bar written on the card in the html */
+.level-card {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 18px;
+}
+
+.level-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.level-chip {
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 3 bars side by side, a bar gets the talent color when it is filled */
+.level-bars {
+    display: flex;
+    gap: 4px;
+}
+
+.level-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--white);
+}
+
+.level-bar.filled {
+    background: var(--bar);
+}
+
+.write-card {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--white);
+}
+
+.field {
+    height: 50px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 14px;
+    background: #f2f5f7;
+    color: var(--navy);
+    font-family: 'Catamaran', sans-serif;
+    font-size: 15px;
+}
+
+.save-btn,
+.journal .btn {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.save-btn {
+    background: #14b0cc;
+}
+
+/* an empty slot has a dashed line, a filled one becomes a white card */
+.slot {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    border: 1.5px dashed #cfd6dd;
+    border-radius: 14px;
+    color: var(--text-grey);
+}
+
+.slot.filled {
+    border: 1.5px solid transparent;
+    background: var(--white);
+    color: var(--navy);
+}
+
+.past {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
 /* ========== GOALS TOUR ========== */
 
 /* dark see-through layer over the whole phone (also over the navbar) */
@@ -635,6 +964,56 @@ p  { font-size: 15px; line-height: 22px; }
     color: var(--white);
     font-size: 12px;
     white-space: nowrap;
+}
+
+
+/* the goal card the tour points at: on top of the dark layer, with a teal outline */
+.tour-focus {
+    position: relative;
+    z-index: 6;
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+/* the tab you are on during the tour stays bright on top of the dark layer, with a teal ring, so you see where you are */
+.tour-place {
+    position: relative;
+    z-index: 6;
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+/* big white tour bubble under the card, the tail on top is the turned square trick again */
+.tour-bubble {
+    position: relative;
+    z-index: 6;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--navy);
+}
+
+.tour-bubble::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: var(--white);
+    transform: rotate(45deg);
+}
+
+.tour-title {
+    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.tour-bubble .btn {
+    width: 100%;
+    margin-top: 12px;
 }
 
 
@@ -979,4 +1358,142 @@ p  { font-size: 15px; line-height: 22px; }
     color: var(--white);
     font-size: 20px;
     font-weight: 700;
+}
+
+/* goal reached popup: everything in the middle, with space around */
+.reward {
+    width: 345px;
+    padding: 24px 20px;
+    text-align: center;
+    color: var(--navy);
+}
+
+.reward-emojis {
+    font-size: 26px;
+}
+
+.reward h2 {
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+/* light blue stage behind the buddy picture */
+.reward-stage {
+    margin: 12px 0;
+    padding: 4px;
+    border-radius: 18px;
+    background: #e8f5fa;
+}
+
+.reward-stage img {
+    width: 194px;
+}
+
+.reward .btn {
+    width: 100%;
+}
+
+/* \n in the text becomes a new line, so the streak part gets its own line */
+#reward-text {
+    white-space: pre-line;
+}
+
+
+/* ========== CLOSET ========== */
+
+.closet {
+    text-align: left;
+    color: var(--navy);
+}
+
+.closet h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 6px;
+}
+
+.closet h2 img {
+    width: 22px;
+}
+
+/* light blue stage, the buddy sits a bit to the left so the balloon fits next to it */
+.closet-stage {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0;
+    padding: 16px 60px 16px 0;
+    border-radius: 18px;
+    background: #e8f5fa;
+}
+
+.closet-buddy {
+    width: 150px;
+    height: 200px;
+}
+
+.closet-items {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.closet-item {
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: none;
+    color: var(--navy);
+    font-family: 'Catamaran', sans-serif;
+    font-size: 12px;
+}
+
+.item-circle {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+/* small lock in the corner, only while the item is locked */
+.lock {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    font-size: 14px;
+}
+
+.closet-item:not(.locked) .lock {
+    display: none;
+}
+
+/* locked items are faded, unlocked ones can be tapped */
+.locked {
+    opacity: 0.5;
+}
+
+#item-balloon:not(.locked) {
+    cursor: pointer;
+}
+
+/* the item you wear gets a teal ring */
+.wearing .item-circle {
+    outline: 3px solid var(--teal);
+}
+
+.closet .caption-font {
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.closet .btn {
+    width: 100%;
 }
