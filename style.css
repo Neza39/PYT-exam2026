@@ -331,9 +331,9 @@ p  { font-size: 15px; line-height: 22px; }
     color: #66738c;
 }
 
-/* finish button sits under the hexagons, same place as the hibernate button */
+/* finish button is pushed to the bottom, the same place where the hibernate button sits on the reveal screen */
 .finish {
-    margin-top: 26px;
+    margin-top: auto;
     flex-shrink: 0;
 }
 
@@ -439,11 +439,13 @@ p  { font-size: 15px; line-height: 22px; }
 /* fixed height, so the hexagons below never move when the text changes */
 .profile-text {
     flex-shrink: 0;
-    height: 64px;
+    height: 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    /* pulled up close to the tabs, the text starts at the top of its frame */
+    margin-top: -8px;
     gap: 4px;
     text-align: center;
     color: var(--navy);
@@ -457,7 +459,7 @@ p  { font-size: 15px; line-height: 22px; }
 /* pull the profile hexagons a bit closer to the text above */
 #profile-superpowers,
 #profile-drainers {
-    margin-top: -10px;
+    margin-top: -16px;
 }
 
 .tabs-row {
