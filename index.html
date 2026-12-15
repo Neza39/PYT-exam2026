@@ -37,8 +37,8 @@
             <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
         </div>
         <h2 class="bold" id="reveal-title">Tap a hexagon to reveal your superpowers ✨</h2>
-        <p id="reveal-text">These are the talents that give you energy and satisfaction ⚡</p>
-        <button class="link btn-font read-more hidden" id="read-more">Read more ›</button>
+        <p id="reveal-short">These are the talents that give you energy and satisfaction ⚡</p>
+        <button class="link btn-font read-more hidden" id="reveal-read-more">Read more ›</button>
         <div class="honeycomb">
             <div class="hex-row">
                 <button class="hexagon float hint">?</button>
@@ -75,9 +75,9 @@
             <img src="assets/buddy-sleeping.webp" alt="Buddy sleeping" class="sleeping-buddy">
             <span class="zzz float">z z Z</span>
         </div>
-        <h2 class="bold" id="drainer-title">Tap a hexagon to read about your energy drainers</h2>
-        <p id="drainer-text">These drain your energy. That's okay, knowing them helps you plan around them 😌</p>
-        <button class="link btn-font read-more hidden" id="drainer-read-more">Read more ›</button>
+        <h2 class="bold" id="hibernate-title">Tap a hexagon to read about your energy drainers</h2>
+        <p id="hibernate-short">These drain your energy. That's okay, knowing them helps you plan around them 😌</p>
+        <button class="link btn-font read-more hidden" id="hibernate-read-more">Read more ›</button>
         <div class="honeycomb">
             <div class="hex-row">
                 <button class="hexagon revealed drainer float"></button>
@@ -109,7 +109,10 @@
                     <img src="assets/buddy/white/hair.webp" alt="" class="hair">
                     <img src="assets/buddy/white/eyes.webp" alt="" class="eyes">
                 </div>
-                <button class="round-btn float" id="share-btn"><img src="assets/icons/share.svg" alt="Share"></button>
+                <button class="round-btn" id="share-btn">
+                    <span class="guide-bubble bubble-below hidden" id="share-bubble">Show off your buddy ✨</span>
+                    <img src="assets/icons/share.svg" alt="Share">
+                </button>
             </div>
             <h2 class="bold" id="profile-name">Neza</h2>
             <div class="mix-line">
@@ -121,19 +124,18 @@
             <p id="profile-about"></p>
         </div>
 
-        <button class="train" id="train-btn">
-            <span class="train-icon">💪</span>
-            <span class="train-text">
-                <span class="train-title">Train your talents</span>
-                <span class="label-font">Set your first goal</span>
-            </span>
-            <span class="train-arrow">›</span>
-        </button>
-
         <!-- the 2 tabs switch between the superpower hexagons and the drainer hexagons -->
-        <div class="tabs">
-            <button class="tab tab-active" id="tab-superpowers">Superpowers 🦸</button>
-            <button class="tab" id="tab-drainers">Drainers 😴</button>
+        <div class="tabs-row">
+            <div class="tabs">
+                <button class="tab tab-active" id="tab-superpowers">Superpowers 🦸</button>
+                <button class="tab" id="tab-drainers">Drainers 😴</button>
+            </div>
+            <button class="info-btn" id="mix-info"><img src="assets/icons/info.svg" alt="What the colors mean"></button>
+        </div>
+
+        <div class="profile-text">
+            <p class="label-font" id="profile-short">Tap a hexagon to read about it ✨</p>
+            <button class="link read-more hidden" id="profile-read-more">Read more ›</button>
         </div>
 
         <div class="honeycomb" id="profile-superpowers">
@@ -169,33 +171,40 @@
             </div>
         </div>
 
-        <nav class="navbar">
-            <button class="nav-item nav-active">
-                <span class="nav-icon" style="mask-image: url(assets/icons/profile.svg)"></span>
-                Profile
-            </button>
-            <button class="nav-item" id="nav-goals">
-                <span class="nav-icon" style="mask-image: url(assets/icons/goals.svg)"></span>
-                Goals
-            </button>
-            <button class="nav-item">
-                <span class="nav-icon" style="mask-image: url(assets/icons/friends.svg)"></span>
-                Friends
-            </button>
-            <button class="nav-item">
-                <span class="nav-icon" style="mask-image: url(assets/icons/ai.svg)"></span>
-                AI Buddy
-            </button>
-            <button class="nav-item">
-                <span class="nav-icon" style="mask-image: url(assets/icons/settings.svg)"></span>
-                Settings
-            </button>
-        </nav>
+        <!-- goals tour spotlight: a dark layer over the profile, only the goals button in the navbar stays bright on top of it -->
+        <div class="spotlight hidden" id="train-spotlight">
+            <button class="link btn-font skip" id="skip-tour">Skip the tour, I got this 😎</button>
+        </div>
     </section>
+
+    <!-- one navbar for all screens: hidden on the loading screen, js shows it after -->
+    <nav class="navbar hidden" id="navbar">
+        <button class="nav-item" id="nav-profile">
+            <span class="nav-icon" style="mask-image: url(assets/icons/profile.svg)"></span>
+            Profile
+        </button>
+        <button class="nav-item" id="nav-goals">
+            <span class="guide-bubble hidden" id="goals-bubble">Train your talents 💪</span>
+            <span class="nav-icon" style="mask-image: url(assets/icons/goals.svg)"></span>
+            Goals
+        </button>
+        <button class="nav-item">
+            <span class="nav-icon" style="mask-image: url(assets/icons/friends.svg)"></span>
+            Friends
+        </button>
+        <button class="nav-item">
+            <span class="nav-icon" style="mask-image: url(assets/icons/ai.svg)"></span>
+            AI Buddy
+        </button>
+        <button class="nav-item">
+            <span class="nav-icon" style="mask-image: url(assets/icons/settings.svg)"></span>
+            Settings
+        </button>
+    </nav>
 
     <!-- ========== MODALS ========== -->
 
-    <dialog class="popup" id="talent-popup">
+    <dialog class="popup" id="superpower-popup">
         <button class="close" id="popup-close">✕</button>
 
         <div class="popup-band" id="popup-band">
@@ -276,7 +285,7 @@
         </div>
     </dialog>
 
-    <!-- drainer popup: same dialog system as the talent popup, but 4 cards on top of each other -->
+    <!-- drainer popup: same dialog system as the superpower popup, with 4 cards -->
     <dialog class="popup" id="drainer-popup">
         <button class="close" id="drainer-close">✕</button>
 
@@ -288,7 +297,7 @@
             </div>
         </div>
 
-        <div class="drainer-cards">
+        <div class="cards">
             <div class="card">
                 <h3><span class="emoji">😴</span> Why it drains you</h3>
                 <p id="drainer-why"></p>

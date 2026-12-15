@@ -4,12 +4,24 @@
 setTimeout(function () {
     document.getElementById('loading').classList.remove('active');
     document.getElementById('reveal').classList.add('active');
+    // navbar now shows
+    document.getElementById('navbar').classList.remove('hidden');
 }, 10000);
 
 // a recipe that switches screens: hide the screen that is active now and show the one we ask for
 function showScreen(id) {
     document.querySelector('.screen.active').classList.remove('active');
     document.getElementById(id).classList.add('active');
+
+    // light up profile or goals in the navbar only when that screen opens
+    document.getElementById('nav-profile').classList.remove('nav-active');
+    document.getElementById('nav-goals').classList.remove('nav-active');
+    if (id === 'profile') {
+        document.getElementById('nav-profile').classList.add('nav-active');
+    }
+    if (id === 'goals') {
+        document.getElementById('nav-goals').classList.add('nav-active');
+    }
 }
 
 
@@ -165,6 +177,9 @@ const neza = {
     ]
 };
 
+// current person memory box
+let person = neza;
+
 
 // ========== BODY PART ORDER ==========
 
@@ -197,6 +212,18 @@ const groups = {
 
 // ========== REVEAL ==========
 
+// show the name (in its color), the short text and read more in one of the text spots: reveal, hibernate or profile
+function showShort(spot, item) {
+    const title = document.getElementById(spot + '-title');
+    // only change the title if this spot has one (the profile has no title)
+    if (title) {
+        title.textContent = item.name + '!';
+        title.style.color = 'var(--' + item.colour + ')';
+    }
+    document.getElementById(spot + '-short').textContent = item.short;
+    document.getElementById(spot + '-read-more').classList.remove('hidden');
+}
+
 // in order for read more to know what talent was clicked last we need to create a sort of memory box that stores the last clicked talent with let
 let currentTalent;
 
@@ -212,11 +239,7 @@ hexagons.forEach(function (hexagon, i) {
         currentTalent = talent;
 
         // on tap change the text under the buddy to the talent name (in its color) and its short text from the notebook, and show read more
-        const title = document.getElementById('reveal-title');
-        title.textContent = talent.name + '!';
-        title.style.color = 'var(--' + talent.colour + ')';
-        document.getElementById('reveal-text').textContent = talent.short;
-        document.getElementById('read-more').classList.remove('hidden');
+        showShort('reveal', talent);
 
         // if this hexagon is already revealed stop here, so tapping again only shows its text and dont send a second drop
         if (hexagon.classList.contains('revealed')) {
@@ -313,13 +336,13 @@ document.getElementById('reveal-all').addEventListener('click', function () {
 });
 
 
-// ========== READ MORE POPUP ==========
+// ========== SUPERPOWER POPUP ==========
 
-const popup = document.getElementById('talent-popup');
+const popup = document.getElementById('superpower-popup');
 
 // on read more click set talent color and open the popup
-// it is a recipe with a name (openTalentPopup) so the profile hexagons can use the same popup
-function openTalentPopup() {
+// it is a recipe with a name (openSuperpowerPopup) so the read more on the profile can use the same popup
+function openSuperpowerPopup() {
     popup.style.setProperty('--talent', 'var(--' + currentTalent.colour + ')');
 
     // fill the popup spots with the talent texts from the notebook
@@ -333,7 +356,7 @@ function openTalentPopup() {
     popup.showModal();
 }
 
-document.getElementById('read-more').addEventListener('click', openTalentPopup);
+document.getElementById('reveal-read-more').addEventListener('click', openSuperpowerPopup);
 
 // on x click close the popup
 document.getElementById('popup-close').addEventListener('click', function () {
@@ -346,15 +369,14 @@ document.getElementById('popup-close').addEventListener('click', function () {
 const mixPopup = document.getElementById('mix-popup');
 const colours = ['blue', 'orange', 'green', 'purple'];
 
-// when show talent mix runs it does 3 things:
-// 1. reads the notebook: right now neza.talents, so nezas 10 talents
-// 2. counts the colors, turns them into % and fills the popup (the % texts and the bar widths)
-// 3. opens the popup
-function showTalentMix() {
+// count talent mix does 2 things, behind the scenes (you dont see it happen):
+// 1. reads the notebook of the current person: person.talents
+// 2. counts the colors, turns them into % and fills all the % spots (popup, profile line and share card, texts and bar widths)
+function countTalentMix() {
     // count each color and make it %
     colours.forEach(function (colour) {
         let count = 0;
-        neza.talents.forEach(function (talent) {
+        person.talents.forEach(function (talent) {
             if (talent.colour === colour) {
                 count = count + 1;
             }
@@ -374,7 +396,13 @@ function showTalentMix() {
         bar.style.width = percent + '%';
         bar.style.background = 'var(--' + colour + ')';
     });
+}
 
+// count right away when the page loads, so the % are ready everywhere from the start
+countTalentMix();
+
+// opens the talent mix popup, it gets called when the last drop has landed and the whole buddy is colored
+function showTalentMix() {
     mixPopup.showModal();
 }
 
@@ -411,12 +439,7 @@ drainerHexagons.forEach(function (hexagon, i) {
     hexagon.addEventListener('click', function () {
         currentDrainer = drainer;
         hexagon.classList.remove('float');
-
-        const title = document.getElementById('drainer-title');
-        title.textContent = drainer.name + '!';
-        title.style.color = 'var(--' + drainer.colour + ')';
-        document.getElementById('drainer-text').textContent = drainer.short;
-        document.getElementById('drainer-read-more').classList.remove('hidden');
+        showShort('hibernate', drainer);
     });
 });
 
@@ -424,8 +447,8 @@ drainerHexagons.forEach(function (hexagon, i) {
 
 const drainerPopup = document.getElementById('drainer-popup');
 
-// same system as the talent popup: on read more click set the color, fill the spots from the notebook and open it
-// also a recipe with a name so the profile drainer hexagons can use it too
+// same system as the superpower popup: on read more click set the color, fill the spots from the notebook and open it
+// also a recipe with a name so the read more on the profile can use it too
 function openDrainerPopup() {
     drainerPopup.style.setProperty('--talent', 'var(--' + currentDrainer.colour + ')');
     document.getElementById('drainer-name').textContent = currentDrainer.name;
@@ -436,7 +459,7 @@ function openDrainerPopup() {
     drainerPopup.showModal();
 }
 
-document.getElementById('drainer-read-more').addEventListener('click', openDrainerPopup);
+document.getElementById('hibernate-read-more').addEventListener('click', openDrainerPopup);
 
 document.getElementById('drainer-close').addEventListener('click', function () {
     drainerPopup.close();
@@ -447,6 +470,7 @@ document.getElementById('drainer-close').addEventListener('click', function () {
 
 document.getElementById('finish-btn').addEventListener('click', function () {
     showScreen('profile');
+    startShareGuide();
 });
 
 document.getElementById('profile-name').textContent = neza.name;
@@ -457,9 +481,11 @@ document.querySelectorAll('.profile-talent').forEach(function (hexagon, i) {
     const talent = neza.talents[i];
     hexagon.textContent = talent.name;
     hexagon.style.background = 'var(--' + talent.colour + ')';
+    // on tap show the talent name and short text under the tabs
     hexagon.addEventListener('click', function () {
         currentTalent = talent;
-        openTalentPopup();
+        showShort('profile', talent);
+        selectHexagon(hexagon);
     });
 });
 
@@ -467,11 +493,32 @@ document.querySelectorAll('.profile-drainer').forEach(function (hexagon, i) {
     const drainer = neza.drainers[i];
     hexagon.textContent = drainer.name;
     hexagon.style.background = 'var(--' + drainer.colour + ')';
+    // on tap show the drainer name and short text under the tabs
     hexagon.addEventListener('click', function () {
         currentDrainer = drainer;
-        openDrainerPopup();
+        showShort('profile', drainer);
+        selectHexagon(hexagon);
     });
 });
+
+// makes the tapped hexagon bigger and the one before it normal again
+function selectHexagon(hexagon) {
+    const before = document.querySelector('#profile .selected');
+    if (before) {
+        before.classList.remove('selected');
+    }
+    hexagon.classList.add('selected');
+}
+
+// puts the text under the tabs back to the start, used when you switch tabs
+function resetProfileText() {
+    document.getElementById('profile-short').textContent = 'Tap a hexagon to read about it ✨';
+    document.getElementById('profile-read-more').classList.add('hidden');
+    const before = document.querySelector('#profile .selected');
+    if (before) {
+        before.classList.remove('selected');
+    }
+}
 
 // tabs: show one honeycomb and hide the other, and move the navy pill to the tapped tab
 const tabSuperpowers = document.getElementById('tab-superpowers');
@@ -482,6 +529,7 @@ tabSuperpowers.addEventListener('click', function () {
     tabDrainers.classList.remove('tab-active');
     document.getElementById('profile-superpowers').classList.remove('hidden');
     document.getElementById('profile-drainers').classList.add('hidden');
+    resetProfileText();
 });
 
 tabDrainers.addEventListener('click', function () {
@@ -489,6 +537,21 @@ tabDrainers.addEventListener('click', function () {
     tabSuperpowers.classList.remove('tab-active');
     document.getElementById('profile-drainers').classList.remove('hidden');
     document.getElementById('profile-superpowers').classList.add('hidden');
+    resetProfileText();
+});
+
+// the i button opens the talent mix popup again, to read what the colors mean
+document.getElementById('mix-info').addEventListener('click', function () {
+    showTalentMix();
+});
+
+// read more opens the drainer popup on the drainers tab, otherwise the superpower popup
+document.getElementById('profile-read-more').addEventListener('click', function () {
+    if (tabDrainers.classList.contains('tab-active')) {
+        openDrainerPopup();
+    } else {
+        openSuperpowerPopup();
+    }
 });
 
 
@@ -499,9 +562,8 @@ const shareSheet = document.getElementById('share-sheet');
 document.getElementById('share-name').textContent = neza.name;
 document.getElementById('share-about').textContent = neza.about;
 
-// the share button floats as a hint until you tap it the first time
 document.getElementById('share-btn').addEventListener('click', function () {
-    document.getElementById('share-btn').classList.remove('float');
+    endGuide();
     shareSheet.showModal();
 });
 
@@ -526,4 +588,98 @@ document.getElementById('copy-link').addEventListener('click', function () {
     setTimeout(function () {
         label.textContent = 'Copy link';
     }, 1500);
+});
+
+
+// ========== GOALS TOUR ==========
+
+// 2 memory boxes: did the train guide already show, and did the user skip the tour
+let trainGuideDone = false;
+let tourSkipped = false;
+
+// these memory boxes become true after the guide shows the first time, or after you press skip
+let shareGuideDone = false;
+
+// first time on the profile: the screen goes dark and the share button floats with a bubble
+function startShareGuide() {
+    if (shareGuideDone || tourSkipped) {
+        return;
+    }
+    shareGuideDone = true;
+
+    // wait 0.7 seconds after the profile opens, then the card starts popping
+    setTimeout(function () {
+        document.querySelector('.profile-card').classList.add('popping');
+    }, 700);
+
+    // wait 3 seconds so you can look at your profile first, and skip the guide if you already left the profile or opened share yourself (or already shared)
+    setTimeout(function () {
+        if (!document.getElementById('profile').classList.contains('active') || shareSheet.open || trainGuideDone) {
+            return;
+        }
+        document.getElementById('share-btn').classList.add('float', 'guiding');
+        document.getElementById('share-bubble').classList.remove('hidden');
+        document.getElementById('train-spotlight').classList.remove('hidden');
+    }, 3000);
+}
+
+// when the share sheet closes the first time, the screen goes dark and goals in the navbar floats with a bubble
+shareSheet.addEventListener('close', function () {
+    if (trainGuideDone || tourSkipped) {
+        return;
+    }
+    trainGuideDone = true;
+    document.getElementById('nav-goals').classList.add('float', 'guiding');
+    document.getElementById('goals-bubble').classList.remove('hidden');
+    document.getElementById('train-spotlight').classList.remove('hidden');
+});
+
+// a recipe that turns the spotlight off again: no dark layer, no bubbles, nothing glowing
+function endGuide() {
+    document.getElementById('share-btn').classList.remove('float', 'guiding');
+    document.getElementById('share-bubble').classList.add('hidden');
+    document.getElementById('nav-goals').classList.remove('float', 'guiding');
+    document.getElementById('goals-bubble').classList.add('hidden');
+    document.getElementById('train-spotlight').classList.add('hidden');
+}
+
+// skip: turn the spotlight off and remember it, so the goals guide steps are skipped too
+document.getElementById('skip-tour').addEventListener('click', function () {
+    tourSkipped = true;
+    endGuide();
+});
+
+// tapping goals in the navbar turns the spotlight off, and the tour goes on on the goals screen
+document.getElementById('nav-goals').addEventListener('click', function () {
+    endGuide();
+});
+
+
+// ========== NAVBAR ==========
+
+// instant reveal: does what tapping all 10 hexagons does, but at once and without the drops
+function revealEverything() {
+    hexagons.forEach(function (hexagon, i) {
+        if (hexagon.classList.contains('revealed')) {
+            return;
+        }
+        const talent = person.talents[i];
+        const part = bodyparts[i];
+
+        hexagon.textContent = talent.name;
+        hexagon.style.background = 'var(--' + talent.colour + ')';
+        hexagon.classList.add('revealed');
+        hexagon.classList.remove('float', 'hint');
+
+        document.querySelectorAll('.buddy .' + part.name).forEach(function (layer) {
+            layer.src = 'assets/buddy/' + talent.colour + '/' + part.name + '.webp';
+        });
+    });
+}
+
+// profile btn opens profile screen and calls the instant reveal
+document.getElementById('nav-profile').addEventListener('click', function () {
+    revealEverything();
+    showScreen('profile');
+    startShareGuide();
 });
