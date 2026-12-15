@@ -33,6 +33,13 @@ function showScreen(id) {
 // summary, superpower, watch and tryThis are the texts for the read more popup
 const neza = {
     name: 'Neza',
+    // the flat buddy pictures in this person's colors (talent mix popup, hibernate, goals and the reward)
+    pictures: {
+        arms: 'assets/buddy-arms.webp',
+        sleeping: 'assets/buddy-sleeping.webp',
+        training: 'assets/buddy-training.webp',
+        balloon: 'assets/buddy-balloon.webp'
+    },
     // the sentence under the name on the profile card
     about: 'A curious idea machine who sees how everything connects, lifts others up and keeps the good vibes going ✨',
     talents: [
@@ -181,6 +188,144 @@ const neza = {
 let person = neza;
 
 
+// ========== FREYA AND THOR ==========
+
+// 2 made up demo people, so the shuffle can show how every person gets their own colors
+// talents they share with neza are taken straight from nezas notebook (neza.talents[1] = innovative), the new ones are written here once
+
+const empathic = {
+    name: 'Empathic',
+    colour: 'green',
+    short: 'You feel what others feel 💗 People open up to you.',
+    summary: 'You sense how others feel, often before they say it.',
+    superpower: 'You notice feelings fast and make people feel seen and safe. Friends come to you when life gets heavy.',
+    watch: 'You can carry other people\'s feelings like your own, and forget to look after yourself.',
+    tryThis: 'Help, but set a limit. Ask yourself: is this my feeling or theirs?'
+};
+
+const teamOriented = {
+    name: 'Team oriented',
+    colour: 'green',
+    short: 'Together is your superpower 🤝 You make groups work.',
+    summary: 'You love working with others and make the team feel like one.',
+    superpower: 'You bring people together, share the work fairly and lift the mood of the whole group.',
+    watch: 'Working alone can drain you, and you may agree just to keep the peace.',
+    tryThis: 'Say your own opinion out loud, even when the group thinks differently.'
+};
+
+const communicative = {
+    name: 'Communicative',
+    colour: 'orange',
+    short: 'Words are your thing 🗣️ You explain so everyone gets it.',
+    summary: 'You talk, write and explain in a way people understand.',
+    superpower: 'You find the right words, keep conversations going and make hard things easy to get.',
+    watch: 'You can talk more than you listen, and others may struggle to get a word in.',
+    tryThis: 'After you speak, ask one question and really listen to the answer.'
+};
+
+const goalOriented = {
+    name: 'Goal oriented',
+    colour: 'purple',
+    short: 'Eyes on the prize 🎯 You know where you\'re going.',
+    summary: 'You set clear goals and keep going until you reach them.',
+    superpower: 'You make plans, keep the end goal in sight and push through when things get hard.',
+    watch: 'You can get impatient with people who wander, and forget to enjoy the way there.',
+    tryThis: 'Celebrate small wins on the way, not only the finish line.'
+};
+
+const disciplined = {
+    name: 'Disciplined',
+    colour: 'purple',
+    short: 'Routines are your rocket fuel 🚀 You keep going when others stop.',
+    summary: 'You stick to plans and routines, even when it\'s boring.',
+    superpower: 'You show up, do the work and finish it. People can count on you.',
+    watch: 'Sudden changes can stress you, and you may be too hard on yourself.',
+    tryThis: 'Plan a little free time in your week, and keep it free.'
+};
+
+const analytical = {
+    name: 'Analytical',
+    colour: 'blue',
+    short: 'You love facts and figuring things out 🔍 Logic first.',
+    summary: 'You look at the facts and find out how things really work.',
+    superpower: 'You break problems into pieces, check the facts and make smart, calm choices.',
+    watch: 'Too much thinking can slow you down, and feelings may seem less important to you.',
+    tryThis: 'Set a time limit for thinking, then decide and go.'
+};
+
+const competing = {
+    name: 'Competing',
+    colour: 'orange',
+    short: 'Game on! 🏆 Winning gives you energy.',
+    summary: 'You love a challenge and want to be the best.',
+    superpower: 'Goals and competitions push you to do your best, and your fighting spirit pulls others along.',
+    watch: 'Losing can hit you hard, and not everyone likes turning everything into a race.',
+    tryThis: 'Compete with your own last result, not only with others.'
+};
+
+const individualDrainer = {
+    name: 'Individual oriented',
+    colour: 'green',
+    short: 'Treating everyone differently confuses you 🤔 You like fair, clear rules.',
+    why: 'You like the same rules for everyone. People with the individual oriented talent adjust to each person, and to you that can look unfair or messy.',
+    who: 'They sense what each person needs and talk to everyone in their own way.',
+    tires: 'Long talks about feelings and special deals for each person drain your energy.',
+    along: 'Ask them why they treat someone differently, there is often a good reason. Tell them you need clear, shared rules.'
+};
+
+const developingDrainer = {
+    name: 'Developing',
+    colour: 'green',
+    short: 'Being coached when you didn\'t ask drains you 🙅 You like to find your own way.',
+    why: 'You like to figure things out yourself. People with the developing talent love to help others grow, and their tips can feel like too much.',
+    who: 'They spot potential in others and love to lift them up.',
+    tires: 'Getting advice you didn\'t ask for, and long talks about how you can grow.',
+    along: 'Say thanks for the tip, and tell them when you want help and when you want to try alone.'
+};
+
+const charismaticDrainer = {
+    name: 'Charismatic',
+    colour: 'orange',
+    short: 'Lots of jokes and show can tire you 😅 You\'d rather get to the point.',
+    why: 'You like facts and getting things done. People with the charismatic talent bring fun and show, which can feel like it slows things down.',
+    who: 'They win people over with charm, humor and lots of energy.',
+    tires: 'Too much small talk and joking when you just want to finish the task.',
+    along: 'Enjoy the good mood they bring, and ask to save the fun for after the work.'
+};
+
+// freya: mostly green (40% relating), the order is the hexagon order again
+const freya = {
+    name: 'Freya',
+    pictures: {
+        arms: 'assets/buddy-arms-freya.webp',
+        sleeping: 'assets/buddy-sleeping-freya.webp',
+        training: 'assets/buddy-training-freya.webp',
+        balloon: 'assets/buddy-balloon-freya.webp'
+    },
+    about: 'A warm team player who feels what others need and makes every group feel like home 💚',
+    talents: [empathic, teamOriented, neza.talents[3], neza.talents[4], neza.talents[7], communicative, neza.talents[5], neza.talents[1], neza.talents[2], neza.talents[9]],
+    drainers: [neza.drainers[4], neza.drainers[3], neza.drainers[2], neza.drainers[0], neza.drainers[1]]
+};
+
+// thor: mostly purple (40% forward driven)
+const thor = {
+    name: 'Thor',
+    pictures: {
+        arms: 'assets/buddy-arms-thor.webp',
+        sleeping: 'assets/buddy-sleeping-thor.webp',
+        training: 'assets/buddy-training-thor.webp',
+        balloon: 'assets/buddy-balloon-thor.webp'
+    },
+    about: 'A focused go-getter who sets big goals, loves a challenge and never gives up 🎯',
+    talents: [goalOriented, disciplined, neza.talents[8], neza.talents[9], analytical, neza.talents[0], neza.talents[1], neza.talents[6], competing, teamOriented],
+    drainers: [neza.drainers[1], neza.drainers[0], individualDrainer, developingDrainer, charismaticDrainer]
+};
+
+// all 3 people in shuffle order, and a memory box with the number of the person you see now (0 = neza)
+const people = [neza, freya, thor];
+let personNumber = 0;
+
+
 // ========== BODY PART ORDER ==========
 
 // hexagons will color these body parts in this order
@@ -235,7 +380,7 @@ const hexagons = document.querySelectorAll('#reveal .hexagon');
 
 hexagons.forEach(function (hexagon, i) {
     hexagon.addEventListener('click', function () {
-        const talent = neza.talents[i];
+        const talent = person.talents[i];
         currentTalent = talent;
 
         // on tap change the text under the buddy to the talent name (in its color) and its short text from the notebook, and show read more
@@ -427,16 +572,13 @@ document.getElementById('hibernate-back').addEventListener('click', function () 
 // another memory box, this time for the last tapped drainer so its read more knows what to show
 let currentDrainer;
 
-// same system as the superpowers: every drainer hexagon gets its name and color from the notebook right away (no ? and no drops)
+// same system as the superpowers: the drainer hexagons are already colored (no ? and no drops), fillPerson writes their names and colors
 const drainerHexagons = document.querySelectorAll('.drainer');
 
 drainerHexagons.forEach(function (hexagon, i) {
-    const drainer = neza.drainers[i];
-    hexagon.textContent = drainer.name;
-    hexagon.style.background = 'var(--' + drainer.colour + ')';
-
     // on tap show the drainer name (in its color) and its short text under the buddy, and show read more
     hexagon.addEventListener('click', function () {
+        const drainer = person.drainers[i];
         currentDrainer = drainer;
         hexagon.classList.remove('float');
         showShort('hibernate', drainer);
@@ -473,16 +615,11 @@ document.getElementById('finish-btn').addEventListener('click', function () {
     startShareGuide();
 });
 
-document.getElementById('profile-name').textContent = neza.name;
-document.getElementById('profile-about').textContent = neza.about;
-
-// same system as the drainers: fill the profile hexagons from the notebook, and on tap open the same popup as read more
+// same system as the drainers: fillPerson writes the names and colors, on tap read the current person's notebook
 document.querySelectorAll('.profile-talent').forEach(function (hexagon, i) {
-    const talent = neza.talents[i];
-    hexagon.textContent = talent.name;
-    hexagon.style.background = 'var(--' + talent.colour + ')';
     // on tap show the talent name and short text under the tabs
     hexagon.addEventListener('click', function () {
+        const talent = person.talents[i];
         currentTalent = talent;
         showShort('profile', talent);
         selectHexagon(hexagon);
@@ -490,11 +627,9 @@ document.querySelectorAll('.profile-talent').forEach(function (hexagon, i) {
 });
 
 document.querySelectorAll('.profile-drainer').forEach(function (hexagon, i) {
-    const drainer = neza.drainers[i];
-    hexagon.textContent = drainer.name;
-    hexagon.style.background = 'var(--' + drainer.colour + ')';
     // on tap show the drainer name and short text under the tabs
     hexagon.addEventListener('click', function () {
+        const drainer = person.drainers[i];
         currentDrainer = drainer;
         showShort('profile', drainer);
         selectHexagon(hexagon);
@@ -559,8 +694,6 @@ document.getElementById('profile-read-more').addEventListener('click', function 
 
 const shareSheet = document.getElementById('share-sheet');
 
-document.getElementById('share-name').textContent = neza.name;
-document.getElementById('share-about').textContent = neza.about;
 
 document.getElementById('share-btn').addEventListener('click', function () {
     endGuide();
@@ -801,9 +934,9 @@ function openRewardPopup() {
     document.getElementById('reward-text').textContent = text;
 
     if (currentGoal.id === 'goal-starter') {
-        document.getElementById('reward-img').src = 'assets/buddy-balloon.webp';
+        document.getElementById('reward-img').src = person.pictures.balloon;
     } else {
-        document.getElementById('reward-img').src = 'assets/buddy-arms.webp';
+        document.getElementById('reward-img').src = person.pictures.arms;
     }
     rewardPopup.showModal();
 }
@@ -1059,3 +1192,91 @@ function nextLevel(name) {
         showScreen('goals');
     });
 });
+
+
+// ========== SHUFFLE ==========
+
+// write the current person everywhere: hello, name, about, the % and the hexagons on hibernate and profile
+function fillPerson() {
+    document.querySelectorAll('.hello-name').forEach(function (hello) {
+        hello.textContent = 'Hi ' + person.name + ' 👋';
+    });
+    document.getElementById('profile-name').textContent = person.name;
+    document.getElementById('profile-about').textContent = person.about;
+    document.getElementById('share-name').textContent = person.name;
+    document.getElementById('share-about').textContent = person.about;
+    countTalentMix();
+
+    // swap the flat pictures to this person's colors
+    document.querySelector('.mix-band img').src = person.pictures.arms;
+    document.querySelector('.sleeping-buddy').src = person.pictures.sleeping;
+    document.querySelector('.goals-hero img').src = person.pictures.training;
+
+    document.querySelectorAll('.profile-talent').forEach(function (hexagon, i) {
+        hexagon.textContent = person.talents[i].name;
+        hexagon.style.background = 'var(--' + person.talents[i].colour + ')';
+    });
+    document.querySelectorAll('.drainer').forEach(function (hexagon, i) {
+        hexagon.textContent = person.drainers[i].name;
+        hexagon.style.background = 'var(--' + person.drainers[i].colour + ')';
+    });
+    document.querySelectorAll('.profile-drainer').forEach(function (hexagon, i) {
+        hexagon.textContent = person.drainers[i].name;
+        hexagon.style.background = 'var(--' + person.drainers[i].colour + ')';
+    });
+}
+
+// put the reveal and hibernate screens back to the start: grey buddy, ? hexagons, first texts
+function resetReveal() {
+    hexagons.forEach(function (hexagon, i) {
+        hexagon.textContent = '?';
+        hexagon.style.background = '';
+        hexagon.classList.remove('revealed');
+        if (i === 0) {
+            hexagon.classList.add('float', 'hint');
+        }
+    });
+    bodyparts.forEach(function (part) {
+        document.querySelectorAll('.buddy .' + part.name).forEach(function (layer) {
+            layer.src = 'assets/buddy/white/' + part.name + '.webp';
+        });
+    });
+    landed = 0;
+
+    const revealTitle = document.getElementById('reveal-title');
+    revealTitle.textContent = 'Tap a hexagon to reveal your superpowers ✨';
+    revealTitle.style.color = '';
+    document.getElementById('reveal-short').textContent = 'These are the talents that give you energy and satisfaction ⚡';
+    document.getElementById('reveal-read-more').classList.add('hidden');
+    document.getElementById('reveal-all').classList.remove('hidden');
+    document.getElementById('hibernate-btn').classList.add('hidden');
+
+    const hibernateTitle = document.getElementById('hibernate-title');
+    hibernateTitle.textContent = 'Tap a hexagon to read about your energy drainers';
+    hibernateTitle.style.color = '';
+    document.getElementById('hibernate-short').textContent = 'These drain your energy. That\'s okay, knowing them helps you plan around them 😌';
+    document.getElementById('hibernate-read-more').classList.add('hidden');
+
+    resetProfileText();
+}
+
+// shuffle: go to the next person (after the last one, back to the first), start their reveal fresh and fill in their notebook
+// on the reveal screen you reveal them yourself, on every other screen they are revealed right away
+document.querySelectorAll('.shuffle').forEach(function (button) {
+    button.addEventListener('click', function () {
+        personNumber = personNumber + 1;
+        if (personNumber === people.length) {
+            personNumber = 0;
+        }
+        person = people[personNumber];
+
+        resetReveal();
+        fillPerson();
+        if (!document.getElementById('reveal').classList.contains('active')) {
+            revealEverything();
+        }
+    });
+});
+
+// fill in the first person (neza) when the page loads
+fillPerson();

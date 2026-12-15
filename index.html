@@ -20,7 +20,7 @@
 
     <section id="reveal" class="screen">
         <div class="top-row">
-            <p class="label-font">Hi Neza 👋</p>
+            <p class="label-font hello-name">Hi Neza 👋</p>
             <button class="shuffle"><img src="assets/shuffle.svg" alt="Switch profile"></button>
         </div>
         <h2>Your top 10 superpowers 🦸</h2>
@@ -115,7 +115,11 @@
                     <img src="assets/icons/share.svg" alt="Share">
                 </button>
             </div>
-            <h2 class="bold" id="profile-name">Neza</h2>
+            <!-- the shuffle sits next to the name, because it switches the person -->
+            <div class="name-row">
+                <h2 class="bold" id="profile-name">Neza</h2>
+                <button class="shuffle"><img src="assets/shuffle.svg" alt="Switch profile"></button>
+            </div>
             <div class="mix-line">
                 <span class="mix-item" style="color: var(--blue)"><span id="line-blue"></span> Thinking</span>
                 <span class="mix-item" style="color: var(--orange)"><span id="line-orange"></span> Affecting</span>

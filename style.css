@@ -29,6 +29,11 @@ body {
     display: flex;
 }
 
+/* nothing inside a screen gets squeezed when the screen is too full, the screen scrolls instead */
+.screen > * {
+    flex-shrink: 0;
+}
+
 :root {
     /* talent colours */
     --blue: #5bc4e2;
@@ -164,8 +169,11 @@ p  { font-size: 15px; line-height: 22px; }
 
 /* ========== REVEAL SCREEN ========== */
 
+/* less space at the top and between the items, so the whole reveal screen fits without scrolling */
 #reveal {
     background: var(--background);
+    padding-top: 8px;
+    gap: 10px;
 }
 
 .top-row {
@@ -173,7 +181,6 @@ p  { font-size: 15px; line-height: 22px; }
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
 }
 
 .shuffle {
@@ -280,7 +287,7 @@ p  { font-size: 15px; line-height: 22px; }
 /* the navbar covers the bottom of the phone, so these screens get extra space at the bottom */
 #reveal,
 #hibernate {
-    padding-bottom: 110px;
+    padding-bottom: 96px;
 }
 
 
@@ -309,7 +316,10 @@ p  { font-size: 15px; line-height: 22px; }
 
 .sleeping-buddy {
     width: 172px;
+    height: 128px;
     display: block;
+    /* every person's sleeping picture fits in the same box, so the screen does not jump when you shuffle */
+    object-fit: contain;
 }
 
 .zzz {
@@ -369,23 +379,16 @@ p  { font-size: 15px; line-height: 22px; }
     100% { transform: scale(1); }
 }
 
-/* the card is much bigger, so it grows less (3%) to look like the same pop as the buddy and the name */
-@keyframes pop-card {
-    0%   { transform: scale(1); }
-    50%  { transform: scale(1.03); }
-    100% { transform: scale(1); }
-}
-
-/* the card pops first, then the buddy, then the name, one after another */
-.popping {
-    animation: pop-card 0.6s ease-out;
-}
-
+/* the buddy pops first, then the name, then the talent % line, one after another */
 .popping .profile-buddy {
-    animation: pop 0.6s ease-out 0.6s;
+    animation: pop 0.6s ease-out;
 }
 
 .popping #profile-name {
+    animation: pop 0.6s ease-out 0.6s;
+}
+
+.popping .mix-line {
     animation: pop 0.6s ease-out 1.2s;
 }
 
@@ -401,7 +404,12 @@ p  { font-size: 15px; line-height: 22px; }
     cursor: pointer;
 }
 
-#profile-name {
+/* the name with the shuffle button right next to it, centered together */
+.name-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
     margin-top: 8px;
 }
 
@@ -424,6 +432,8 @@ p  { font-size: 15px; line-height: 22px; }
 
 #profile-about {
     padding: 0 24px;
+    /* always room for 3 lines, so the card stays the same size for every person */
+    min-height: 66px;
 }
 
 /* fixed height, so the hexagons below never move when the text changes */
