@@ -1509,3 +1509,36 @@ p  { font-size: 15px; line-height: 22px; }
 .closet .btn {
     width: 100%;
 }
+
+
+/* ========== COMPUTER VIEW ========== */
+
+/* only on a wide screen (a laptop) the app sits in a phone frame on a dark background,
+   on a real phone (narrower than 600px) none of this happens */
+@media (min-width: 600px) {
+    html {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #2b3650, #0d141f);
+        /* html scrolls nothing itself, so the body (the phone) cuts its own content into the round corners */
+        overflow: hidden;
+    }
+
+    body {
+        width: 393px;
+        height: min(852px, calc(100dvh - 60px));
+        margin: 0;
+        border: 12px solid #0d0f14;
+        border-radius: 56px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        background: var(--background);
+    }
+
+    /* the bottom sheets float in the middle instead of sticking to the bottom of the big screen */
+    .sheet {
+        margin: auto;
+        border-radius: 24px;
+    }
+}
